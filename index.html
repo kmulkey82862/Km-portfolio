@@ -1,35 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="hn">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Katelyn Mulkey · AI Operations & Marketing Systems</title>
-    <meta
-      name="description"
-      content="Portfolio of Katelyn Mulkey, AI operations and marketing systems: tools, automations, websites, creative work, and résumé."
-    />
     <meta name="theme-color" content="#a3164f" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href="https://katelynmulkey.com/" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Katelyn Mulkey · AI Operations & Marketing Systems" />
-    <meta property="og:description" content="Tools, automations, websites, creative work, and résumé." />
-    <meta property="og:image" content="https://katelynmulkey.com/og-image.png" />
-    <meta property="og:url" content="https://katelynmulkey.com/" />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Katelyn Mulkey",
-        "jobTitle": "AI Operations & Marketing Systems",
-        "email": "mailto:contactkmulkey@gmail.com",
-        "address": { "@type": "PostalAddress", "addressLocality": "New Orleans", "addressRegion": "LA" },
-        "alumniOf": "University of New Orleans"
-      }
-    </script>
+    <!-- Page title, description, canonical, Open Graph and structured data are written per route
+         by scripts/prerender.mjs from src/site.ts. -->
+    <!--app-head-->
     <script>
       // Apply a saved theme before first paint to avoid a flash.
       try {
@@ -39,10 +17,10 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <noscript>
       <p style="font-family: Helvetica, Arial, sans-serif; padding: 24px">
-        Katelyn Mulkey · AI Operations & Marketing Systems · contactkmulkey@gmail.com · 985.778.7982
+        Katelyn Mulkey · AI Operations & Marketing Systems · contactkmulkey@gmail.com
       </p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

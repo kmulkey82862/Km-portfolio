@@ -18,7 +18,7 @@ function BulletItem({ b }: { b: Bullet }) {
 }
 
 export default function Resume() {
-  usePageMeta('Résumé');
+  usePageMeta();
   return (
     <section className="page" aria-labelledby="resume-h">
       <div className="wrap">

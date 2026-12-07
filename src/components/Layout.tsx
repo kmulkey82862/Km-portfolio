@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useState } from 'react';
+import { ReactNode, useEffect, useLayoutEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { profile } from '../content/profile';
 import { applyTheme, storedTheme, systemTheme, Theme } from '../lib/theme';
@@ -28,6 +28,8 @@ function ThemeToggle({ theme, onChange }: { theme: Theme; onChange: (t: Theme) =
   );
 }
 
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 const links = [
   { to: '/', label: 'Work' },
   { to: '/resume', label: 'Résumé' },
@@ -35,7 +37,12 @@ const links = [
 
 export default function Layout({ children }: { children: ReactNode }) {
   useReveal();
-  const [theme, setTheme] = useState<Theme>(() => storedTheme() ?? systemTheme());
+  // Start from a fixed value so the prerendered HTML and the first client render match,
+  // then pick up the saved or system theme before the browser paints.
+  const [theme, setTheme] = useState<Theme>('light');
+  useIsomorphicLayoutEffect(() => {
+    setTheme(storedTheme() ?? systemTheme());
+  }, []);
   useEffect(() => {
     if (storedTheme()) applyTheme(storedTheme()!);
   }, []);
@@ -71,9 +78,6 @@ export default function Layout({ children }: { children: ReactNode }) {
           <ul className="footer__contact">
             <li>
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            </li>
-            <li>
-              <a href={profile.phoneHref}>{profile.phone}</a>
             </li>
             <li>{profile.location}</li>
             <li>

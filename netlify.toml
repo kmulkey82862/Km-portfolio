@@ -5,11 +5,22 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Single-page app: let the client router handle deep links like /lab/logo-resizer
+# Every route is prerendered at build time (scripts/prerender.mjs): /, /resume.html,
+# /lab/<slug>.html. Netlify serves an existing file before any of the rules below, so
+# /resume and /lab/logo-resizer get their own static HTML, then React hydrates.
+
+# /lab has no page of its own; it's the Tools section on the home page.
+[[redirects]]
+  from = "/lab"
+  to = "/#tools"
+  status = 301
+
+# Fallback for anything that isn't a file: the prerendered Not Found page, with a real 404
+# status (the old catch-all served the home page with a 200 for every unknown URL).
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
+  to = "/404.html"
+  status = 404
 
 [[headers]]
   for = "/assets/*"

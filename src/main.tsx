@@ -12,10 +12,15 @@ import App from './App';
 // The `hn` class tightens display tracking for Helvetica Now Display.
 document.documentElement.classList.add('hn');
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!;
+const app = (
   <React.StrictMode>
     <BrowserRouter>
       <App />
     </BrowserRouter>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+// Built pages arrive prerendered (scripts/prerender.mjs), so hydrate them; the dev server sends an empty root.
+if (root.firstElementChild)ReactDOM.hydrateRoot(root, app);
+else ReactDOM.createRoot(root).render(app);

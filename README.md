@@ -114,14 +114,23 @@ Don't publish client logos, client names on assets, real people's names, or clie
 
 ## Deploy to Netlify
 
-1. In Netlify, choose **Add new site → Import from Git** and pick this repo. `netlify.toml` already sets the build command, publish folder, SPA redirects, and cache headers.
+1. In Netlify, choose **Add new site → Import from Git** and pick this repo. `netlify.toml` already sets the build command, publish folder, redirects, and cache headers.
 2. Add your custom domain under **Domain management**.
-3. Update the domain in `index.html` (`canonical`, `og:url`, `og:image`). It currently says `katelynmulkey.com` as a placeholder.
-4. Add `public/og-image.png` (1200×630) for link previews.
+3. Change `SITE_URL` in `src/site.ts`. It's the only place the domain appears: canonical links, `og:url`, `og:image`, the sitemap, and robots.txt all read from it. It's set to `https://kmulkey.netlify.app` until katelynmulkey.com is connected.
+
+## Prerendering, page meta, and link previews
+
+`npm run build` renders every route to static HTML after the normal Vite build, so the full page content is in the HTML before JavaScript runs, and React then hydrates it.
+
+- `scripts/prerender.mjs` writes `dist/index.html`, `dist/resume.html`, `dist/lab/<slug>.html`, and `dist/404.html`, plus `dist/sitemap.xml` and `dist/robots.txt`. Routes are flat `.html` files because Netlify serves `/resume` from `resume.html` directly. A `resume/index.html` folder would get a redirect to `/resume/`.
+- Each page's title, description, canonical, and Open Graph tags come from `pages` in `src/site.ts`. Lab pages use the title and blurb from `src/content/lab.ts`, so a new demo is added to the prerender and the sitemap automatically once its route is listed in `App.tsx` and `lab.ts`.
+- Code that runs while rendering can't touch `window`, `document`, or `localStorage`, because it also runs at build time. Read them inside `useEffect`.
+- `public/og-image.png` is the link-preview image. To redraw it with the site fonts, run `node scripts/og-image.mjs`. This needs Playwright installed globally.
 
 ## Still needed from Katelyn
 
-- [ ] **Domain**, and whether the site lives under your name or the Web Deva brand.
+- [ ] **Domain**, and whether the site lives under your name or the Web Deva brand. Once it's connected, change `SITE_URL` in `src/site.ts`.
+- [ ] **LinkedIn URL** for `linkedin` in `src/content/profile.ts`. It's added to the structured data automatically once set.
 - [ ] **Client permissions:** which ARB client work (Equifax/NAMD emails, sponsor pages, dashboard, AdNet plan) you can show. The email gallery component (`DeviceFrame`) is ready for approved HTML emails.
 - [ ] **Second session archive URL** (NAMD?).
 - [ ] **Source files for the speaker graphic tool and logo resizer**, in case you want to compare them with the lab rebuilds.

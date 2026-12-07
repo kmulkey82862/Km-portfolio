@@ -8,8 +8,6 @@ export const profile = {
   summary:
     'Hands-on with generative AI since 2023, I roll it out to teams, connect the tools they already use, and condense a lot of information into briefs people can act on.',
   email: 'contactkmulkey@gmail.com',
-  phone: '985.778.7982',
-  phoneHref: 'tel:+19857787982',
   location: 'New Orleans, LA',
   workStyle: 'Remote or hybrid',
   locationLong: 'New Orleans, Louisiana',

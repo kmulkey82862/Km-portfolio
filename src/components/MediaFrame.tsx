@@ -22,7 +22,9 @@ function Placeholder({ id, label }: { id: string; label?: string }) {
 
 function LoopVideo({ media, autoplay }: { media: Extract<Media, { type: 'video' }>; autoplay: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [reduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Read after mount so the prerendered markup and the first client render match.
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches), []);
   useEffect(() => {
     const el = ref.current;
     if (!el || !media.loop || !autoplay || reduced) return;

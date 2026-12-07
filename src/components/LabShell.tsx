@@ -5,7 +5,7 @@ import { usePageMeta } from '../lib/usePageMeta';
 
 export default function LabShell({ slug, children, aside }: { slug: string; children: ReactNode; aside?: ReactNode }) {
   const demo = labDemos.find((d) => d.slug === slug)!;
-  usePageMeta(demo.title, demo.blurb);
+  usePageMeta();
   return (
     <article className="lab">
       <div className="wrap">

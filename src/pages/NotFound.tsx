@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { usePageMeta } from '../lib/usePageMeta';
 
 export default function NotFound() {
-  usePageMeta('Not found');
+  usePageMeta();
   return (
     <section className="lab">
       <div className="wrap" style={{ minHeight: '60vh' }}>
