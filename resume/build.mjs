@@ -1,4 +1,4 @@
-// Renders resume/resume.html to a two-page letter PDF.
+// Renders resume/resume.html to a letter PDF.
 //   NODE_PATH=$(npm root -g) node resume/build.mjs [output path, default public/Katelyn_Mulkey_Resume.pdf]
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

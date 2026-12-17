@@ -6,7 +6,7 @@ export const profile = {
   positioning: 'AI Operations & Marketing Systems',
   // Résumé summary, verbatim.
   summary:
-    'Hands-on with generative AI since 2023, I roll it out to teams, connect the tools they already use, and condense a lot of information into briefs people can act on.',
+    'Hands-on with generative AI since 2023, I roll it out to teams, connect the tools they already use, and condense a lot of information into briefs people can act on. In marketing since 2018, at agencies and in-house: SEO, paid search, email, reporting and CRM for healthcare, legal, finance, higher ed and retail.',
   email: 'contactkmulkey@gmail.com',
   location: 'New Orleans, LA',
   workStyle: 'Remote or hybrid',

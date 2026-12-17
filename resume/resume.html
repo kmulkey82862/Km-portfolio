@@ -19,7 +19,8 @@
   body { font-family: 'HN', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 300; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .page { width: 8.5in; height: 11in; position: relative; overflow: hidden; page-break-after: always; padding: 0.5in 0.62in 0; }
   .page:last-child { page-break-after: auto; }
-  .page--2 { padding-top: 0.5in; }
+  .page--2, .page--3 { padding-top: 0.5in; }
+  h2.first { margin-top: 0; }
 
 
   header { display: flex; align-items: flex-end; gap: 0.3in; padding-bottom: 0.2in; border-bottom: 1px solid var(--line); }
@@ -54,9 +55,9 @@
   .job ul { list-style: none; margin: 0; padding: 0; font-size: 11px; line-height: 1.5; color: var(--soft); }
   .job li { position: relative; padding-left: 14px; margin-bottom: 1px; }
   .job li::before { content: '–'; position: absolute; left: 0; color: #c2bdc4; }
-  .page--2 .job { padding-bottom: 0.14in; }
-  .page--2 .job + .job { padding-top: 0.14in; }
-  .page--2 .job li { margin-bottom: 2px; }
+  .page--2 .job { padding-bottom: 0.12in; }
+  .page--2 .job + .job { padding-top: 0.12in; }
+  .page--2 .job li { margin-bottom: 1px; }
 
   .edu { display: grid; grid-template-columns: 1.25fr 1.5fr 0.62fr; gap: 0.2in; font-size: 11.6px; line-height: 1.5; }
   .edu h3 { margin: 0 0 5px; font-weight: 300; font-size: 11.4px; color: var(--rasp); }
@@ -135,58 +136,49 @@
 
   <div class="intro">
     <span class="edge">Profile</span>
-    <p class="summary">Hands-on with generative AI since 2023, I roll it out to teams, connect the tools they already use, and condense a lot of information into briefs people can act on.</p>
-  </div>
-
-  <div class="folder folder--blush">
-    <div class="folder__tab" style="width:120px"><svg width="120" height="24" viewBox="0 0 120 24"><path class="f" d="M0.5 24 L0.5 9 Q0.5 0.5 9 0.5 L84 0.5 C98 0.5 102 23.5 118 23.5 L120 23.5 L120 25 L0.5 25 Z"/><path class="s" d="M0.5 24 L0.5 9 Q0.5 0.5 9 0.5 L84 0.5 C98 0.5 102 23.5 118 23.5 L120 23.5"/></svg><span>Expertise</span></div>
-    <div class="folder__body">
-  <div class="exp">
-    <div>AI enablement &amp; adoption</div><div>Workflow automation &amp; systems integration</div><div>Data analytics &amp; BI reporting</div>
-    <div>AI-assisted web development</div><div>UI/UX design</div><div>Digital marketing</div>
-  </div>
-    </div>
-  </div>
-
-  <div class="folder folder--icy">
-    <div class="folder__tab" style="width:175px"><svg width="175" height="24" viewBox="0 0 175 24"><path class="f" d="M0.5 24 L0.5 9 Q0.5 0.5 9 0.5 L139 0.5 C153 0.5 157 23.5 173 23.5 L175 23.5 L175 25 L0.5 25 Z"/><path class="s" d="M0.5 24 L0.5 9 Q0.5 0.5 9 0.5 L139 0.5 C153 0.5 157 23.5 173 23.5 L175 23.5"/></svg><span>Platforms &amp; tools</span></div>
-    <div class="folder__body">
-  <div class="tools">
-    <p class="tools__ind tools__row"><b>AI tools</b>Claude (Team, Code, Cowork) · ChatGPT, Gemini · Google Apps Script</p>
-    <p class="tools__ind tools__row"><b>Web</b>AI-assisted development (Claude Code) · HTML/CSS, JavaScript · React, Next.js · Squarespace, Wix, WordPress · UI/UX design · GitHub, Netlify</p>
-    <p class="tools__ind tools__row"><b>Operations</b>Monday.com · Google Workspace · Notion · Jotform · Zapier · Pipedrive · Salesforce (basic)</p>
-    <p class="tools__ind tools__row"><b>Marketing</b>Brevo · HubSpot · Mailchimp · Unbounce · Google Ads, Adalysis · Meta Ads · PR Newswire</p>
-    <p class="tools__ind tools__row"><b>Analytics</b>Google Analytics 4 · Looker Studio · Supermetrics · Narrative BI</p>
-    <p class="tools__ind tools__row"><b>Event technology</b>vFairs · Bravura · Whova · YourEvent · Bunny Stream</p>
-    <p class="tools__ind tools__sep"><b>Channels &amp; tactics</b>Email automation · Lead nurture · A/B testing · SEO content · Win-back campaigns &amp; event promotion</p>
-    <p class="tools__ind tools__ind--tight"><b>Industries</b>Events &amp; associations · Healthcare · Legal · Finance · Higher ed · Retail · Political</p>
-  </div>
-    </div>
+    <p class="summary">Hands-on with generative AI since 2023, I roll it out to teams, connect the tools they already use, and condense a lot of information into briefs people can act on. In marketing since 2018, at agencies and in-house: SEO, paid search, email, reporting and CRM for healthcare, legal, finance, higher ed and retail.</p>
   </div>
 
   <h2>Experience<span class="edge edge--icy">Experience</span></h2>
   <div class="jobs">
     <div class="job">
-      <div class="job__head"><div><h4>Integrated Systems &amp; Marketing Operations</h4><p class="co">ARB Meetings &amp; Events</p></div><span class="dates">Jan 2026 – Current</span></div>
-      <p class="grp">AI adoption &amp; automation</p>
+      <div class="job__head"><div><h4>Integrated Systems &amp; Marketing Operations</h4><p class="co">ARB Meetings &amp; Events</p></div><span class="dates">Jan 2026 – Oct 2026 · New Orleans</span></div>
+      <p class="grp">AI and automation</p>
       <ul>
-        <li>Led company-wide adoption of Claude Team, connecting core systems, client files, and shared docs into one knowledge base for a <em class="n">10</em>-person team.</li>
-        <li>Noticed the team was getting too many emails and sitting in calls that weren’t theirs; analyzed shared-inbox volume (one person handled about <em class="n">80%</em>), made the case, and replaced both with a weekly client digest.</li>
-        <li>Built Claude automations that turn every Zoom summary into a living project record in Monday.com, with task updates drafted for review, saving an estimated <em class="n">1.5–2.5</em> hours per person each week.</li>
-        <li>When a colleague left, set up twice-daily AI triage of her <em class="n">40+</em> daily emails so nothing got lost in the handoff, saving an estimated <em class="n">1.5–2.5</em> hours a day.</li>
+        <li>Led the company’s move to Claude Team for a <em class="n">10</em>-person staff, and connected Monday.com, client files and shared docs to it as one knowledge base.</li>
+        <li>Built automations that turn each Zoom summary into an updated project record in Monday.com, with task updates drafted for review. Estimated savings: <em class="n">1.5</em> to <em class="n">2.5</em> hours per person each week.</li>
+        <li>Showed that one person was handling about <em class="n">80%</em> of the shared inbox, then replaced the inbox and the calls people didn’t need to be on with a weekly client digest.</li>
+        <li>When a colleague left, set up twice-daily AI triage of her <em class="n">40+</em> daily emails so nothing was dropped in the handoff.</li>
       </ul>
-      <p class="grp">Tools &amp; systems</p>
+      <p class="grp">Tools and events</p>
       <ul>
-        <li>Built a speaker graphic generator that fits any name and session to the brand and updates from the agenda. About <em class="n">100</em> speakers made their own, saving an estimated <em class="n">20–30</em> design hours, and they were a hit on LinkedIn.</li>
-        <li>Built a logo resizer that took the back-and-forth, and the mental load, out of getting <em class="n">150</em> sponsors’ logos into every required size.</li>
-        <li>Owned the post-event survey and reporting program, condensing a lot of information into executive summaries for steering committees, funders, and staff, including a <em class="n">39</em>-page outcomes report from <em class="n">9</em> data sources.</li>
-        <li>Engineered a registration code system for <em class="n">300–400</em> invitees and set up conference apps; FIMCON’s hit <em class="n">75.1%</em> adoption, <em class="n">1.5x</em> the benchmark.</li>
+        <li>Built a speaker graphic generator tied to the agenda. About <em class="n">100</em> speakers made their own graphics, saving an estimated <em class="n">20</em> to <em class="n">30</em> design hours.</li>
+        <li>Built a logo resizer that put <em class="n">150</em> sponsors’ logos into every size each conference needed.</li>
+        <li>Set up a registration code system for <em class="n">300</em> to <em class="n">400</em> invitees and the conference apps. FIMCON’s app reached <em class="n">75.1%</em> adoption, <em class="n">1.5x</em> the benchmark.</li>
+        <li>Ran post-event surveys and wrote the reports for steering committees, funders and staff, including a <em class="n">39</em>-page outcomes report built from <em class="n">9</em> data sources.</li>
       </ul>
-      <p class="grp">Marketing &amp; communications</p>
+      <p class="grp">Marketing</p>
       <ul>
-        <li>Researched personas and built the full-funnel strategy and website for a chronic disease convention, plus FIMCON 2026 email and LinkedIn content.</li>
-        <li>Ran <em class="n">30</em> Brevo campaigns at a <em class="n">98.1%</em> delivery rate and <em class="n">39.8%</em> click-to-open rate, over <em class="n">2x</em> the industry average; one press release earned <em class="n">559</em> media pickups, including AP News.</li>
-        <li>Produced social media toolkits for attendees, speakers, and sponsors, and directed photography for <em class="n">3</em> of <em class="n">4</em> on-site conferences.</li>
+        <li>Ran <em class="n">30</em> Brevo campaigns at a <em class="n">98.1%</em> delivery rate and <em class="n">39.8%</em> click-to-open rate, more than <em class="n">2x</em> the industry average. One press release earned <em class="n">559</em> media pickups, including AP News.</li>
+        <li>Researched audience personas and built the funnel strategy and website for a chronic disease convention. Wrote FIMCON 2026 email and LinkedIn content.</li>
+        <li>Made social media toolkits for attendees, speakers and sponsors, and directed photography at <em class="n">3</em> of <em class="n">4</em> on-site conferences.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job__head"><div><h4>Marketing Administrator &amp; IT Administrator</h4><p class="co">Comeaux Furniture, Appliance &amp; Mattress</p></div><span class="dates">Feb 2024 – Jul 2025 · Metairie</span></div>
+      <p class="grp">Marketing</p>
+      <ul>
+        <li>Planned and wrote the store’s social media posts.</li>
+        <li>Ran all of the store’s Google Ads, at <em class="n">$2K</em> to <em class="n">$15K</em> a month. Moved campaigns to Performance Max, cut what wasn’t converting and rewrote ad copy with AI help. Conversions rose <em class="n">65%</em> year over year at <em class="n">62%</em> lower cost per conversion.</li>
+        <li>Maintained the website and handled SEO. After the store closed, built comeauxwarranty.com so customers could still get warranty help.</li>
+        <li>Researched sponsorship opportunities and negotiated the contracts.</li>
+      </ul>
+      <p class="grp">Systems and IT</p>
+      <ul>
+        <li>The store’s only in-house IT person. Handled staff tech support and IT issues in house, and brought in an outside IT company for heavier technical work.</li>
+        <li>Ran the network (routers, switches, firewalls and wireless access points), and wrote the user guides, SOPs and troubleshooting docs.</li>
+        <li>Built dashboards and automated reporting in Narrative BI and Google Sheets, cutting quarterly inventory QA from <em class="n">24</em> hours to under one.</li>
+        <li>Connected the store’s Myriad system to the website’s inventory.</li>
       </ul>
     </div>
   </div>
@@ -196,57 +188,75 @@
   <div class="jobs">
     <span class="edge edge--icy">Experience</span>
     <div class="job">
-      <div class="job__head"><div><h4>Marketing Administrator &amp; IT Administrator</h4><p class="co">Comeaux Furniture, Appliance &amp; Mattress</p></div><span class="dates">Feb 2024 – Sep 2025</span></div>
+      <div class="job__head"><div><h4>Digital Manager &amp; Analytics Coordinator</h4><p class="co">Morgan &amp; Co.</p></div><span class="dates">Oct 2022 – Jul 2023 · New Orleans</span></div>
       <ul>
-        <li>Managed Google Ads (<em class="n">$2K–$15K</em>/mo): <em class="n">65%</em> YoY conversion lift and <em class="n">62%</em> lower cost per conversion via PMax, restructuring, and AI-informed copy.</li>
-        <li>Built dashboards and automated reporting in Narrative BI and Google Sheets, cutting quarterly inventory QA from <em class="n">24</em> hours to under one.</li>
-        <li>Ran IT and SEO, connected Myriad to the website inventory system, and negotiated sponsorships backed by market analysis.</li>
+        <li>The agency’s first and only SEO specialist. Scoped every SEO project, set its deliverables and ran it through delivery.</li>
+        <li>Set the KPIs and measurement plan for client work, and adjusted reporting when clients pushed back on results or contract terms.</li>
+        <li>Rebuilt client reporting in Looker Studio and Supermetrics, saving <em class="n">4</em> to <em class="n">5</em> hours per report.</li>
+        <li>Co-managed paid media on Google Ads and Meta for healthcare (LCMC), gaming, legal and hospitality clients: QA, KPI tracking and audience performance.</li>
+        <li>Used ChatGPT and Kyber.ai to plan and produce branded video content for clients.</li>
+        <li>Kept project timelines and tasks in Asana, and looked for daily tasks the team could automate.</li>
       </ul>
     </div>
     <div class="job">
-      <div class="job__head"><div><h4>Digital Manager &amp; Analytics Coordinator</h4><p class="co">Morgan &amp; Co. <span class="co__note">· SEO, analytics &amp; reporting lead</span></p></div><span class="dates">Oct 2022 – Jul 2023</span></div>
+      <div class="job__head"><div><h4>Sales &amp; Marketing Coordinator</h4><p class="co">Search Influence</p></div><span class="dates">Dec 2021 – Oct 2022 · Remote</span></div>
       <ul>
-        <li>As the agency’s first and only SEO specialist, scoped requirements and deliverables for every SEO project and led them through delivery.</li>
-        <li>Defined KPIs and the measurement framework, adapting reporting as projects ran based on client feedback and pushback on contract terms.</li>
-        <li>Rebuilt client reporting in Looker Studio, saving <em class="n">4–5</em> hours per report, and challenged the team to raise its baseline SEO and analytics knowledge.</li>
-        <li>Co-managed paid media for healthcare (LCMC), gaming, legal, and hospitality clients across Google Ads and Meta, running QA and KPI monitoring.</li>
+        <li>A dual sales and marketing role for the agency itself.</li>
+        <li>Sales: qualified inbound leads, set meetings for the sales executives, did phone and email outreach to prospects, and kept every lead and deal current in the CRM.</li>
+        <li>Pulled sales data for the team’s daily meetings, and built proposals and presentations from client performance data in Looker Studio and Supermetrics.</li>
+        <li>Marketing: set up automated lead nurture workflows in HubSpot, built landing pages and emails in HubSpot and Unbounce, and helped the team beat its monthly lead goals.</li>
+        <li>Kept running the company blog.</li>
       </ul>
     </div>
     <div class="job">
-      <div class="job__head"><div><h4>Sales &amp; Marketing Coordinator</h4><p class="co">Search Influence</p></div><span class="dates">Dec 2021 – Oct 2022</span></div>
+      <div class="job__head"><div><h4>Director of Marketing &amp; Brand Creative</h4><p class="co">Cura OS <span class="co__note">· Software for home and community-based care providers</span></p></div><span class="dates">Jun 2021 – Oct 2021 · Hammond and New Orleans</span></div>
       <ul>
-        <li>Set up automated lead nurture workflows in HubSpot and aligned email, paid media, and SEO across the funnel.</li>
-        <li>Continued owning the company blog, and built proposals and sales materials from performance data in Looker Studio.</li>
+        <li>Built the brand from scratch: logo, colors, brochures, retractable banners, event swag, business cards, presentation templates and email signatures. Briefed outside designers and vendors and checked all of their work.</li>
+        <li>Rebuilt the website from one landing page to twelve pages of SEO-focused content.</li>
+        <li>Wrote the marketing plan: SWOT, buyer personas, competitive analysis, sales funnel and channel plan.</li>
+        <li>Researched sales CRMs, chose Pipedrive, rolled it out company-wide and trained the sales team on its automations and integrations.</li>
+        <li>Planned a multi-phase Mailchimp drip campaign from persona research and industry benchmarks, and set up conversion tracking to report ROI by campaign.</li>
+        <li>Made the content: social posts, emails, graphics, promo videos, web copy and blog posts.</li>
       </ul>
     </div>
     <div class="job">
-      <div class="job__head"><div><h4>Director of Marketing &amp; Brand Creative</h4><p class="co">Cura OS</p></div><span class="dates">May 2021 – Oct 2021</span></div>
+      <div class="job__head"><div><h4>Account Manager &amp; Coordinator</h4><p class="co">Search Influence</p></div><span class="dates">Nov 2019 – Jun 2021 · New Orleans</span></div>
       <ul>
-        <li>Created marketing strategies structured around S.M.A.R.T. goals, with measurable targets for each channel.</li>
-        <li>Directed a full brand identity and website rebuild, growing the site from one landing page to twelve SEO-optimized pages.</li>
-        <li>Built buyer personas, sales funnels, and internal documentation, and led company-wide Pipedrive CRM adoption.</li>
+        <li>Ran SEO and paid campaigns for finance, legal, medical and higher ed clients, with budgets of <em class="n">$5K</em> to <em class="n">$10K</em> a month per account.</li>
+        <li>Palo Alto University: widened targeting, increased paid spend, improved on-site content and A/B tested messaging. Averaged <em class="n">272</em> inquiries a month in Q2 and Q3 2020, <em class="n">49%</em> more than 2019 and above goal.</li>
+        <li>Plastic surgery practice: raised marketing ROI to <em class="n">873%</em> in 2020, grew revenue <em class="n">35%</em> over 2019 and beat the patient inquiry goal by <em class="n">57%</em>.</li>
+        <li>SEO work covered content, link building, internal linking, schema markup and local listings.</li>
+        <li>Met with clients regularly on results, ad copy and creative.</li>
+        <li>Wrote and kept up <em class="n">20</em> training modules and knowledge-base articles using Information Mapping.</li>
+        <li>Trained in Lean. Built Zapier workflows for lead handling and CRM integration.</li>
       </ul>
     </div>
     <div class="job">
-      <div class="job__head"><div><h4>Account Manager &amp; Coordinator</h4><p class="co">Search Influence</p></div><span class="dates">Nov 2019 – Jun 2021</span></div>
+      <div class="job__head"><div><h4>Account Coordinator</h4><p class="co">Search Influence</p></div><span class="dates">Sep 2018 – Nov 2019 · New Orleans</span></div>
       <ul>
-        <li>Ran full-funnel strategy for regulated industries (finance, legal, medical, higher ed), planning how content nurtures people toward the goal.</li>
-        <li>Drove a <em class="n">49%</em> increase in inquiries for Palo Alto University and a <em class="n">77%</em> ROI lift for a plastic surgery client.</li>
-        <li>Owned <em class="n">20</em> training modules and knowledge-base articles, keeping them current as industry and company standards changed.</li>
-        <li>Trained in Lean methodology; built Zapier workflows for lead handling and CRM integration.</li>
-      </ul>
-    </div>
-    <div class="job">
-      <div class="job__head"><div><h4>Account Coordinator</h4><p class="co">Search Influence</p></div><span class="dates">Sep 2018 – Nov 2019</span></div>
-      <ul>
-        <li>Owned the company blog as Search Influence’s own account coordinator and let the data decide what got written: built the editorial calendar from analytics, trends, and sales priorities, and managed up to <em class="n">6</em> posts a month.</li>
-        <li>Defined editorial guidelines, gave hands-on draft feedback, and measured content-to-pipeline impact against S.M.A.R.T. goals.</li>
-        <li>Led stakeholder interviews and requirements gathering across New Orleans City Park, co-wrote its website RFP, and evaluated vendor proposals.</li>
-        <li>Coordinated the Vote Parks &amp; Rec millage campaign, which passed: paid and Facebook ads, Unbounce landing pages, a Zapier yard-sign sign-up workflow, and reporting. Found and wrote its two winning award submissions.</li>
+        <li>Kept CRM tasks, deadlines and timelines for assigned accounts, and was the go-between for account managers and the fulfillment teams.</li>
+        <li>Updated monthly client reports and tracked each client’s budget as it was spent.</li>
+        <li>Ran Search Influence’s own blog: built the editorial calendar from analytics, trends and sales priorities, managed up to <em class="n">6</em> posts a month, set editorial guidelines and edited drafts.</li>
+        <li>Led stakeholder interviews for New Orleans City Park, co-wrote its website RFP and helped evaluate vendor proposals.</li>
+        <li>Coordinated the Vote Parks &amp; Rec millage campaign, which passed: paid and Facebook ads, Unbounce landing pages, a Zapier yard-sign sign-up and reporting. Found and wrote the two award entries that won.</li>
       </ul>
     </div>
   </div>
+</section>
 
+<section class="page page--3">
+  <h2 class="first">Freelance<span class="edge edge--icy">Freelance</span></h2>
+  <div class="jobs">
+    <div class="job">
+      <ul>
+        <li>Sewing Machine Outlet, 2025: made social posts, stories, promotional emails and email graphics for a local sewing machine retailer over a few months.</li>
+        <li>Matt Chapin Music, 2025: designed and built mattchapinmusic.com for a New Orleans jazz guitarist and composer, plus show flyers.</li>
+        <li>Dead Magnolia String Band, 2026: designing and building the band’s website, including an upcoming shows form.</li>
+        <li>In Business funk band, 2019 to 2022: made content for the band’s social media.</li>
+        <li>The <em class="n">12</em> Days of Mardi Gras (Pelican Publishing), 2021: wrote the marketing plan for the children’s book, the last piece needed before it was published.</li>
+      </ul>
+    </div>
+  </div>
 
   <div class="folder folder--mist">
     <span class="edge">Education</span>
@@ -267,6 +277,20 @@
       <h3>Certification</h3>
       <p>Information Mapping<br><span class="muted">Structured technical writing · FS Pro</span></p>
     </div>
+  </div>
+    </div>
+  </div>
+
+  <div class="folder folder--icy">
+    <div class="folder__tab" style="width:90px"><svg width="90" height="24" viewBox="0 0 90 24"><path class="f" d="M0.5 24 L0.5 9 Q0.5 0.5 9 0.5 L54 0.5 C68 0.5 72 23.5 88 23.5 L90 23.5 L90 25 L0.5 25 Z"/><path class="s" d="M0.5 24 L0.5 9 Q0.5 0.5 9 0.5 L54 0.5 C68 0.5 72 23.5 88 23.5 L90 23.5"/></svg><span>Tools</span></div>
+    <div class="folder__body">
+  <div class="tools">
+    <p class="tools__ind tools__row"><b>AI</b>Claude (Team, Code, Cowork) · ChatGPT · Gemini · Google Apps Script</p>
+    <p class="tools__ind tools__row"><b>Operations</b>Monday.com · Google Workspace · Notion · Jotform · Zapier · Pipedrive · Asana · Salesforce (basic)</p>
+    <p class="tools__ind tools__row"><b>Marketing</b>Brevo · HubSpot · Mailchimp · Unbounce · Google Ads · Meta Ads · PR Newswire</p>
+    <p class="tools__ind tools__row"><b>Analytics</b>GA4 · Looker Studio · Supermetrics · Narrative BI</p>
+    <p class="tools__ind tools__row"><b>Web</b>Claude Code · HTML/CSS · JavaScript · React · Next.js · Squarespace · Wix · WordPress · GitHub · Netlify</p>
+    <p class="tools__ind tools__row"><b>Event tech</b>vFairs · Bravura · Whova · YourEvent · Bunny Stream</p>
   </div>
     </div>
   </div>
