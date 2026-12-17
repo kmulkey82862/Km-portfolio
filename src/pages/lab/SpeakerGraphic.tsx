@@ -17,9 +17,9 @@ const TEMPLATES: Record<Template, { bg: string; ink: string; soft: string; accen
   paper: { bg: '#ffffff', ink: '#0b0b0c', soft: '#55525a', accent: '#a3164f', accentInk: '#ffffff', ring: '#a3164f', label: 'Paper' },
 };
 
-// Placeholder event and speakers (Client D is the alias used for this client across the portfolio).
+// Placeholder event and speakers (Client 2 is the alias used for this client across the portfolio).
 // No real people or organizations appear in this demo.
-const EVENT = 'Client D Conference 2027';
+const EVENT = 'Client 2 Conference 2027';
 const LIVE_TOOL = 'https://fimcon.org/en/speaker-social';
 
 type Speaker = { name: string; role: string; session: string; when: string; room: string };
@@ -155,31 +155,23 @@ function sampleAvatar([light, mid, deep]: [string, string, string]): HTMLCanvasE
   return c;
 }
 
-/** Placeholder event mark: the Client D alias (lettered tile) plus a two-line wordmark. */
-function drawLogo(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, color: string, bg: string, bold: string) {
-  ctx.save();
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.roundRect(x, y, size, size, size * 0.24);
-  ctx.fill();
-  ctx.fillStyle = bg;
-  ctx.font = `800 ${size * 0.6}px ${bold}`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('D', x + size / 2, y + size * 0.54);
-  ctx.restore();
+/** Placeholder event mark: the Client 2 alias logo, white on dark templates and full color on light ones. */
+const LOGOS = typeof Image === 'undefined' ? null : (() => {
+  const color = new Image();
+  const white = new Image();
+  color.src = '/media/clients/client-2.png';
+  white.src = '/media/clients/client-2-white.png';
+  return { color, white };
+})();
+const logosLoaded = () =>
+  LOGOS ? Promise.all([LOGOS.color, LOGOS.white].map((i) => (i.complete ? Promise.resolve() : i.decode().catch(() => {})))) : Promise.resolve();
 
-  ctx.save();
-  ctx.fillStyle = color;
-  ctx.textBaseline = 'alphabetic';
-  ctx.font = `700 ${size * 0.36}px ${bold}`;
-  ctx.letterSpacing = `${size * 0.02}px`;
-  const tx = x + size * 1.25;
-  ctx.fillText('CLIENT D', tx, y + size * 0.46);
-  ctx.font = `500 ${size * 0.28}px ${bold}`;
-  ctx.letterSpacing = `${size * 0.06}px`;
-  ctx.fillText('CONFERENCE 2027', tx, y + size * 0.9);
-  ctx.restore();
+function drawLogo(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, light: boolean) {
+  const img = LOGOS ? (light ? LOGOS.color : LOGOS.white) : null;
+  if (!img || !img.complete || !img.naturalWidth) return;
+  const h = size;
+  const w = (img.naturalWidth / img.naturalHeight) * h;
+  ctx.drawImage(img, x, y, w, h);
 }
 
 /** Background design for each template, drawn under the photo and text. Kept low-contrast so text stays legible. */
@@ -392,7 +384,7 @@ function draw(canvas: HTMLCanvasElement, s: State, photo: Photo, family: string,
   ctx.textBaseline = 'alphabetic';
   ctx.letterSpacing = '0px';
 
-  drawLogo(ctx, tx, pad, square ? 60 : 44, t.accent, t.bg, bold);
+  drawLogo(ctx, tx, pad, square ? 60 : 44, t.bg === '#ffffff');
 
   // "Speaker" badge
   let y = square ? cy + r + 78 : pad + 108;
@@ -502,7 +494,7 @@ export default function SpeakerGraphic() {
   const drag = useRef<{ x: number; y: number; dx: number; dy: number } | null>(null);
 
   useEffect(() => {
-    Promise.all([document.fonts.load('200 40px "Helvetica Now Display"'), document.fonts.load('700 40px "Inter Tight Variable"')])
+    Promise.all([document.fonts.load('200 40px "Helvetica Now Display"'), document.fonts.load('700 40px "Inter Tight Variable"'), logosLoaded()])
       .catch(() => {})
       .finally(() => document.fonts.ready.then(() => setFontsReady(true)));
   }, []);

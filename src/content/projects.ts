@@ -156,7 +156,7 @@ export const arbSites: SiteGroup = {
   sites: [
     {
       name: 'Convention Website',
-      url: '/work/acdc/',
+      url: '/work/client-1/',
       platform: 'Custom HTML, CSS, and JavaScript · WordPress',
       blurb:
         'Six pages and a site-wide header, footer, and mailing-list pop-up. The scroll animation where the eight sector pieces of glass come together was my idea; I found and handcrafted each piece so it could work.',
@@ -164,7 +164,7 @@ export const arbSites: SiteGroup = {
     },
     {
       name: 'Conference Website',
-      url: '/work/adnet/',
+      url: '/work/client-4/',
       platform: 'Custom HTML pages · YourEvent',
       blurb: 'Home, agenda, call for sessions, registration, hotel and travel, sponsorship, sponsors, and FAQ pages.',
       archived: true,

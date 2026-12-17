@@ -9,7 +9,7 @@
       "avif": "/media/fimcon-archive-480.avif 480w, /media/fimcon-archive-960.avif 960w, /media/fimcon-archive-1600.avif 1600w",
       "webp": "/media/fimcon-archive-480.webp 480w, /media/fimcon-archive-960.webp 960w, /media/fimcon-archive-1600.webp 1600w"
     },
-    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAwCdASoYAAwAPu1iqk2ppaQiMAgBMB2JZwAAWp/QWBmucN4AAP7x0BlR6OyVxTorQ8UMEsVjV9fRq/QEo1qY8ygYGrbAAAA="
+    "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoYAAwAPu1iqU2ppaOiMAgBMB2JZwC7ACFr/RPVLNJ6eFAA/vHOYr+vKDGg+y6Yft4zgQ8s2M7pW40dMeoqn9ygDM4KTdG5fWnK+98AAYAAAA=="
   },
   "site-3d-world": {
     "type": "image",
@@ -33,7 +33,7 @@
       "avif": "/media/site-adnet-2027-480.avif 480w, /media/site-adnet-2027-960.avif 960w, /media/site-adnet-2027-1600.avif 1600w",
       "webp": "/media/site-adnet-2027-480.webp 480w, /media/site-adnet-2027-960.webp 960w, /media/site-adnet-2027-1600.webp 1600w"
     },
-    "blur": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABwBACdASoYAA8APu1iqU2ppaQiMAgBMB2JaACdMoMljEmlWxVT4rb3cNswOAD+6un6bYbi+XYnvcxFO3mJzXfT+vagWTLySYeL36QqKYSBYJRgTP5TT/AMKQYlU1YhN1881+MlQzgl9QOJI94j4bg+IrT7B9f8lyVMtabvJkMb3oKxUqcl0d3VsTy506eLR1YdtP4OSSwHg/wcmV+F0hjIAAA="
+    "blur": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAQBACdASoYAA8APu1iqU2ppaQiMAgBMB2JZgCdH8ACuY8uqVoDxphwQAD+6un6b/c3qyiO5jLvc2rmHHfe661sczbg5GF5MyG3SIVS6m6Ur8RZfUKEuymnTL60HCUc6CivjbweKWZTJyNLWRlaUYrY87misw59Jw8gwM4vNwRyvqqjh3klp1uvuvSc0mL08llY2P8HJJysbH+DkyvwuHGQAAA="
   },
   "site-cdc": {
     "type": "image",
@@ -45,7 +45,7 @@
       "avif": "/media/site-cdc-480.avif 480w, /media/site-cdc-960.avif 960w, /media/site-cdc-1600.avif 1600w",
       "webp": "/media/site-cdc-480.webp 480w, /media/site-cdc-960.webp 960w, /media/site-cdc-1600.webp 1600w"
     },
-    "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JYgC06CHeiqF2eRFzwYPPgAD8j5YRK6FUYt1cEpF+GR/3GagbGVFwYb6Rkn5A3Vp49LdVbXFGtD2aJPyvBeA1xp4jM7YBJzvAbg0pv6ZzPVXUgW6iOHFk5LD6atxz00AO9ot5VxGkP/lyNMAP/NAXi4ZQuAAA"
+    "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JYgC06CHczoe7/6jr1agwAAD8tC4Ies/W2xBn6krT02iqF2lJTw0jbahYoTd6AEobOWK05xjmU6Osdevw2rbR/jkr0x4xh5utGuMrHXaOgE3augb3boFZuf2Lnyg7EV9wQqo9+z2+tcH42WTMkw0f+aAvFwyhcAA="
   },
   "site-lighthouse": {
     "type": "image",

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import LabShell from '../../components/LabShell';
 
-// Placeholder sessions for a placeholder event (Client D alias). The production archive streamed real recordings
+// Placeholder sessions for a placeholder event (Client 2 alias). The production archive streamed real recordings
 // through pay-per-view hosting; this rebuild shows the interface with a placeholder player.
 type Session = { id: string; day: string; time: string; track: string; title: string; speakers: string[]; length: string };
 
@@ -72,7 +72,7 @@ export default function SessionArchive() {
     <LabShell slug="session-archive">
       <div className="sa">
         <header className="sa__head">
-          <p className="sa__event">Client D Conference 2027 · placeholder alias</p>
+          <p className="sa__event">Client 2 Conference 2027 · placeholder alias</p>
           <h2 className="sa__title">
             Session <span className="sa__play" aria-hidden="true">▶</span> Archive
           </h2>

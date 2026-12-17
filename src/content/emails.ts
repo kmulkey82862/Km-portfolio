@@ -9,10 +9,10 @@ export const emailSets: EmailSet[] = [
     title: 'Conference emails',
     note: 'Created by Katelyn Mulkey as an in-house employee. All work product and trademarks belong to my employer and its clients. Shown for portfolio purposes only; links are disabled.',
     emails: [
-      { file: 'acdc-2026-launch.html', title: 'Convention launch', type: 'Launch announcement' },
-      { file: 'adnet-2027-launch.html', title: 'Conference launch', type: 'Registration launch' },
-      { file: 'namd-conference-app.html', title: 'Conference app', type: 'App launch' },
-      { file: 'namd-genedx-networking-break.html', title: 'Sponsored morning break', type: 'Networking break' },
+      { file: 'client-1-launch.html', title: 'Convention launch', type: 'Launch announcement' },
+      { file: 'client-4-launch.html', title: 'Conference launch', type: 'Registration launch' },
+      { file: 'client-3-conference-app.html', title: 'Conference app', type: 'App launch' },
+      { file: 'client-3-networking-break.html', title: 'Sponsored morning break', type: 'Networking break' },
     ],
   },
   {
