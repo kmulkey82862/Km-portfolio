@@ -8,7 +8,6 @@
   },
   "items": [
     { "id": "site-lighthouse", "src": "webdeva:public/shots/lighthouse.png", "alt": "Lighthouse Strategy Group website" },
-    { "id": "site-3d-world", "src": "media-src/katelyns-world.jpg", "alt": "Katelyn’s World, a WebGL New Orleans sunset scene" },
     {"id": "adnet-2027", "src": "adnet:AdNet-2027.html", "alt": "AdNet 2027 conference website: home", "rewrite": [["/page/conference-2027(-(?:agenda|sessions|hotel|registration|sponsorship|sponsors|faq))?(?=[\"'#?])", "adnet-2027$1.html"], ["(href|src)=\"/(?!/)", "$1=\"https://adnetcf.org/"]]},
     {"id": "adnet-2027-agenda", "src": "adnet:AdNet-2027-Agenda.html", "alt": "AdNet 2027 conference website: agenda", "rewrite": [["/page/conference-2027(-(?:agenda|sessions|hotel|registration|sponsorship|sponsors|faq))?(?=[\"'#?])", "adnet-2027$1.html"], ["(href|src)=\"/(?!/)", "$1=\"https://adnetcf.org/"]]},
     {"id": "adnet-2027-sessions", "src": "adnet:AdNet-2027-Sessions.html", "alt": "AdNet 2027 conference website: call for sessions", "rewrite": [["/page/conference-2027(-(?:agenda|sessions|hotel|registration|sponsorship|sponsors|faq))?(?=[\"'#?])", "adnet-2027$1.html"], ["(href|src)=\"/(?!/)", "$1=\"https://adnetcf.org/"]]},
