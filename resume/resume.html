@@ -16,6 +16,8 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
+  /* Fixed glyph spacing so PDF text extracts as whole words (applicant tracking systems read it). */
+  html { font-kerning: none; font-variant-ligatures: none; text-rendering: geometricPrecision; }
   body { font-family: 'HN', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 300; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .page { width: 8.5in; height: 11in; position: relative; overflow: hidden; page-break-after: always; padding: 0.5in 0.62in 0; }
   .page:last-child { page-break-after: auto; }
