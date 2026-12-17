@@ -116,15 +116,6 @@ export const freelanceSites: Site[] = [
     status: 'live',
   },
   {
-    name: 'Katelyn’s World',
-    kind: 'Interactive 3D',
-    year: '2026',
-    blurb: 'A real-time WebGL New Orleans sunset scene.',
-    url: '/katelyns-world/',
-    media: 'site-3d-world',
-    status: 'live',
-  },
-  {
     name: 'Web Deva Component Bank',
     kind: 'UI library',
     year: '2026',
