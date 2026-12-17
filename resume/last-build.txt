@@ -1,0 +1,6 @@
+space left at the bottom of each page (px): [
+  { page: 1, room: 82 },
+  { page: 2, room: 59 },
+  { page: 3, room: 519 }
+]
+wrote /home/runner/work/Km-portfolio/Km-portfolio/public/Katelyn_Mulkey_Resume.pdf
