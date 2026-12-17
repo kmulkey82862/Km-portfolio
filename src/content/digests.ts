@@ -9,7 +9,7 @@ export type DigestId = 'team' | 'inbox' | 'chaos';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const F = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;";
 
-const page = (bg: string, inner: string) => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+const page = (bg: string, inner: string, css = '') => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${css ? `<style>${css}</style>` : ''}</head>
 <body style="margin:0;background:${bg}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 12px">
 ${inner}
@@ -22,94 +22,92 @@ const fine = (color: string) =>
 // 1. Weekly Team Digest — Web Deva Digital brand
 // =====================================================================
 const WD = {
-  pink: '#f0429a', pinkSoft: '#ff7ab6', blush: '#ffe3ef', blushDeep: '#ffc7de', berry: '#a3134f',
-  green: '#d8e96f', greenPale: '#f3f8d4', greenDeep: '#4f5c0e',
-  cerulean: '#1c8ad4', ceruleanDeep: '#0b5c94', ceruleanPale: '#dff0fb',
-  ink: '#141414', muted: '#5c4652', paper: '#fbf8f5', line: '#f4b6d1',
+  mulberry: '#54203D', mulberryTint: '#EEE2E8', frost: '#BFE3ED', frostPale: '#E6F3F7', chartreuse: '#A9B23C',
+  ivory: '#F6F0E5', card: '#FBF8F2', ink: '#242323', body: '#4A4645', muted: '#5E5A58', rule: 'rgba(36,35,35,0.12)',
 };
 const WDF = "font-family:'Helvetica Now Display','Helvetica Neue',Helvetica,Arial,sans-serif;";
+const WDI = "font-family:'Times New Roman MT','Times New Roman',Times,serif;font-style:italic;font-weight:400;";
+// Web-only: real inboxes fall back to Helvetica Neue.
+const WD_FONTS = ['Regular', 'Medium', 'Bold']
+  .map((w, i) => `@font-face{font-family:'Helvetica Now Display';src:url('/fonts/HelveticaNowDisplay-${w}.woff2') format('woff2');font-weight:${[400, 500, 700][i]};font-display:swap}`)
+  .join('');
+const wdLabel = (text: string, color: string = WD.mulberry) =>
+  `<div style="${WDF}font-size:11px;font-weight:500;letter-spacing:3.5px;text-transform:uppercase;color:${color}">${text}</div>`;
 
 const wdPill = (label: string) => {
-  const map: Record<string, [string, string]> = {
-    DONE: [WD.greenPale, WD.greenDeep],
-    'IN PROGRESS': [WD.ceruleanPale, WD.ceruleanDeep],
-    WAITING: [WD.blush, WD.berry],
-    'NEEDS DECISION': [WD.pink, WD.ink],
+  const map: Record<string, [string, string, string]> = {
+    DONE: [WD.frostPale, WD.ink, WD.frost],
+    'IN PROGRESS': [WD.card, WD.ink, 'rgba(36,35,35,0.28)'],
+    WAITING: [WD.mulberryTint, WD.mulberry, WD.mulberryTint],
+    'NEEDS DECISION': [WD.mulberry, WD.ivory, WD.mulberry],
   };
-  const [bg, fg] = map[label] ?? [WD.blush, WD.berry];
-  return `<span style="display:inline-block;background:${bg};color:${fg};border:1.5px solid ${fg === WD.ink ? WD.ink : bg};border-radius:999px;padding:3px 10px;${WDF}font-size:10px;font-weight:bold;letter-spacing:1.2px;white-space:nowrap">${label}</span>`;
+  const [bg, fg, border] = map[label] ?? [WD.card, WD.ink, WD.rule];
+  return `<span style="display:inline-block;background:${bg};color:${fg};border:1px solid ${border};border-radius:999px;padding:3px 10px;${WDF}font-size:10px;font-weight:500;letter-spacing:1.6px;white-space:nowrap">${label}</span>`;
 };
 
 function teamEmail() {
   const clients: [string, string, [string, string, string][]][] = [
-    ['Retail client', WD.pink, [
+    ['Retail client', WD.mulberry, [
       ['Holiday sale landing page', 'Live since Thursday. Conversions are up week over week.', 'DONE'],
       ['Google Ads budget shift', 'Moving spend from Search to Performance Max for the holiday push.', 'IN PROGRESS'],
       ['Product feed errors', 'Twelve products rejected in Merchant Center. Client to choose: fix the titles or pause them.', 'NEEDS DECISION'],
     ]],
-    ['Law firm client', WD.cerulean, [
+    ['Law firm client', WD.frost, [
       ['Intake form automation', 'New consultation requests now land in the CRM with a follow-up task. Testing with the paralegals.', 'IN PROGRESS'],
       ['Review request emails', 'Template with the managing partner for approval since Monday.', 'WAITING'],
     ]],
-    ['Restaurant client', WD.green, [
+    ['Restaurant client', WD.chartreuse, [
       ['New menu photos', 'Uploaded to the website and the Google Business Profile.', 'DONE'],
       ['Weekend reservation dip', 'Bookings down 18% since the hours change. Options: a promo email or an Instagram push.', 'NEEDS DECISION'],
     ]],
-    ['Nonprofit client', WD.pinkSoft, [
+    ['Nonprofit client', WD.ink, [
       ['Year-end giving campaign', 'Email series drafted. Donation page is in review.', 'IN PROGRESS'],
       ['Board report dashboard', 'Waiting on access to last year’s donor data before it can be finished.', 'WAITING'],
     ]],
   ];
-  const stats: [string, string, string][] = [
-    ['4', 'Clients', WD.blushDeep],
-    ['9', 'Updates', WD.ceruleanPale],
-    ['2', 'Decisions', WD.pink],
-    ['2', 'Done', WD.green],
-  ];
+  const stats: [string, string][] = [['4', 'Clients'], ['9', 'Updates'], ['2', 'Decisions'], ['2', 'Done']];
   const statTiles = stats
     .map(
-      ([n, l, bg]) =>
-        `<td width="25%" style="padding:0 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${bg};border:2px solid ${WD.ink};border-radius:14px"><tr><td align="center" style="padding:14px 2px">
-<div style="${WDF}font-size:30px;font-weight:900;line-height:1;color:${WD.ink}">${n}</div>
-<div style="${WDF}font-size:9.5px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:${WD.ink};padding-top:6px">${l}</div></td></tr></table></td>`,
+      ([n, l], i) =>
+        `<td width="25%" style="padding:0 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${i === 2 ? WD.mulberry : WD.card};border:1px solid ${i === 2 ? WD.mulberry : WD.rule};border-radius:14px"><tr><td align="center" style="padding:15px 2px">
+<div style="${WDF}font-size:30px;font-weight:700;letter-spacing:-1px;line-height:1;color:${i === 2 ? WD.ivory : WD.ink}">${n}</div>
+<div style="${WDF}font-size:9.5px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:${i === 2 ? WD.frost : WD.muted};padding-top:7px">${l}</div></td></tr></table></td>`,
     )
     .join('');
   const sections = clients
     .map(
       ([name, dot, items]) =>
-        `<tr><td style="padding:26px 32px 6px"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="background:#fff;border:2px solid ${WD.ink};border-radius:999px;padding:6px 14px 6px 10px;${WDF}font-size:14px;font-weight:bold;color:${WD.ink}"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${dot};border:1.5px solid ${WD.ink};vertical-align:-1px;margin-right:8px"></span>${name}</td>
-<td style="padding-left:10px;${WDF}font-size:12px;color:${WD.muted}">${items.length} updates</td></tr></table></td></tr>` +
+        `<tr><td style="padding:28px 32px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid ${WD.ink}"><tr>
+<td style="padding-bottom:9px;${WDF}font-size:17px;font-weight:700;letter-spacing:-0.3px;color:${WD.ink}"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${dot};vertical-align:2px;margin-right:9px"></span>${name}</td>
+<td align="right" style="padding-bottom:9px;${WDF}font-size:12px;color:${WD.muted}">${items.length} updates</td></tr></table></td></tr>` +
         items
           .map(
             ([t, d, tag]) =>
-              `<tr><td style="padding:0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1.5px dashed ${WD.line}"><tr><td style="padding:12px 0">
-${wdPill(tag)}<div style="${WDF}font-size:15px;font-weight:bold;color:${WD.ink};padding-top:7px">${esc(t)}</div>
-<div style="${WDF}font-size:13.5px;line-height:1.5;color:${WD.muted};padding-top:3px">${esc(d)}</div></td></tr></table></td></tr>`,
+              `<tr><td style="padding:0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid ${WD.rule}"><tr><td style="padding:14px 0">
+${wdPill(tag)}<div style="${WDF}font-size:15px;font-weight:500;color:${WD.ink};padding-top:8px">${esc(t)}</div>
+<div style="${WDF}font-size:13.5px;line-height:1.6;color:${WD.body};padding-top:3px">${esc(d)}</div></td></tr></table></td></tr>`,
           )
           .join(''),
     )
     .join('');
-  const inner = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;border:2px solid ${WD.ink};border-radius:22px;box-shadow:6px 6px 0 ${WD.ink};overflow:hidden">
-<tr><td style="background:${WD.pink};height:10px;font-size:0;line-height:0">&nbsp;</td></tr>
-<tr><td style="padding:26px 32px 0">
+  const inner = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:${WD.card};border:1px solid ${WD.rule};border-radius:20px;overflow:hidden">
+<tr><td style="padding:30px 32px 0">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td><img src="/media/web-deva-wordmark-email.png" width="150" height="53" alt="Web Deva Digital" style="display:block;border:0"></td>
-<td align="right" style="${WDF}font-size:12px;color:${WD.muted}">Mon, Nov 9 · 8:00 AM</td></tr></table>
-<div style="${WDF}font-size:11px;font-weight:bold;letter-spacing:3.5px;text-transform:uppercase;color:${WD.berry};padding-top:24px">Weekly Team Digest</div>
-<div style="${WDF}font-size:34px;line-height:1.05;font-weight:900;letter-spacing:-1px;color:${WD.ink};padding:8px 0 8px">Your week, every client, one page.</div>
-<div style="${WDF}font-size:15px;line-height:1.5;color:${WD.muted}">What’s done, what’s moving, what’s stuck, and what needs a decision.</div>
+<td valign="top"><img src="/media/web-deva-logo-email.png" width="110" height="95" alt="Web Deva Digital" style="display:block;border:0"></td>
+<td align="right" valign="top" style="${WDF}font-size:12px;color:${WD.muted}">Mon, Nov 9 · 8:00 AM</td></tr></table>
+<div style="padding-top:28px">${wdLabel('Web Deva Digital')}</div>
+<div style="${WDF}font-size:40px;line-height:1.02;font-weight:700;letter-spacing:-1.6px;color:${WD.ink};padding:10px 0 0">Weekly <span style="${WDI}color:${WD.mulberry};font-size:1.08em;letter-spacing:0">digest</span></div>
 </td></tr>
-<tr><td style="padding:22px 27px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${statTiles}</tr></table></td></tr>
-<tr><td style="padding:20px 32px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${WD.green};border:2px solid ${WD.ink};border-radius:16px"><tr><td style="padding:16px 18px">
-<span style="display:inline-block;background:${WD.ink};color:${WD.green};border-radius:999px;padding:4px 11px;${WDF}font-size:10px;font-weight:bold;letter-spacing:2px">THIS WEEK</span>
-<div style="${WDF}font-size:15px;line-height:1.55;color:${WD.ink};padding-top:9px">Two decisions are waiting on clients (<strong>the retailer</strong> and <strong>the restaurant</strong>), and the nonprofit’s year-end email series starts <strong>Monday</strong>.</div>
+<tr><td style="padding:24px 28px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${statTiles}</tr></table></td></tr>
+<tr><td style="padding:20px 32px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${WD.ink};border-radius:16px"><tr><td style="padding:18px 20px">
+${wdLabel('This week', WD.frost)}
+<div style="${WDF}font-size:15px;line-height:1.6;color:${WD.ivory};padding-top:9px">Two decisions are waiting on clients (<strong style="font-weight:700">the retailer</strong> and <strong style="font-weight:700">the restaurant</strong>), and the nonprofit’s year-end email series starts <strong style="font-weight:700">Monday</strong>.</div>
 </td></tr></table></td></tr>
 ${sections}
-<tr><td style="padding:28px 0 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${WD.blush};border-top:2px solid ${WD.ink}"><tr><td style="padding:18px 32px 20px;${WDF}font-size:11.5px;line-height:1.65;color:${WD.muted}">
-<strong style="color:${WD.berry}">Web Deva Digital</strong> · Sources: project board, shared inboxes, meeting summaries, calendars, and client notes.<br>${fine(WD.muted)}</td></tr></table></td></tr>
+<tr><td style="padding:30px 0 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${WD.ivory};border-top:1px solid ${WD.rule}"><tr><td style="padding:18px 32px 22px;${WDF}font-size:11.5px;line-height:1.65;color:${WD.muted}">
+<strong style="color:${WD.mulberry};font-weight:500">Web Deva Digital</strong> · Sources: project board, shared inboxes, meeting summaries, calendars, and client notes.<br>${fine(WD.muted)}</td></tr></table></td></tr>
 </table>`;
-  return page(WD.blush, inner);
+  return page(WD.ivory, inner, WD_FONTS);
 }
 
 // =====================================================================

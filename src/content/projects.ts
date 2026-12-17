@@ -43,7 +43,6 @@ export const tools: ToolItem[] = [
     description:
       'Asked for one Canva template, I built a tool instead: the program agenda loaded in, a layout refined with Claude over rounds of QA so any length of name or session title fits, and a page where speakers get a custom graphic in two clicks. About 100 speakers used it, and it boosted the event’s buzz on LinkedIn.',
     links: [
-      { label: 'Open the live tool', href: 'https://fimcon.org/en/speaker-social', kind: 'live' },
       { label: 'The story and a demo', to: '/lab/speaker-graphic', kind: 'demo' },
     ],
   },

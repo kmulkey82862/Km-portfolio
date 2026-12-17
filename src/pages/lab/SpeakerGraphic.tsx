@@ -20,7 +20,6 @@ const TEMPLATES: Record<Template, { bg: string; ink: string; soft: string; accen
 // Placeholder event and speakers (Client 2 is the alias used for this client across the portfolio).
 // No real people or organizations appear in this demo.
 const EVENT = 'Client 2 Conference 2027';
-const LIVE_TOOL = 'https://fimcon.org/en/speaker-social';
 
 type Speaker = { name: string; role: string; session: string; when: string; room: string };
 
@@ -579,10 +578,7 @@ export default function SpeakerGraphic() {
         </div>
         <aside className="sg-story__live">
           <p className="sg-story__label">The real tool</p>
-          <p className="muted">Built in-house for a conference. It’s still live for that event’s speakers.</p>
-          <a href={LIVE_TOOL} target="_blank" rel="noopener noreferrer" className="btn btn--accent">
-            Open the live tool <span className="arrow">↗</span>
-          </a>
+          <p className="muted">Built in-house for a conference on its vFairs event platform, and still in use by that event’s speakers.</p>
           <p className="muted sg-story__fine">Below is a rebuild with placeholder speakers you can try.</p>
         </aside>
       </section>
