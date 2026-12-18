@@ -112,7 +112,7 @@ export const experience: Role[] = [
       'Ran a 99designs logo project through review and approval, hired a freelance designer I knew, and produced the collateral: brochure, promotional materials, a branded stand-up display, mouse pads, notepads and water bottles.',
       'Worked closely with the agency that built the website, which grew from one landing page to twelve, and wrote most of its content.',
       'Set up Pipedrive as the base for lead generation and sales, and trained the sales team on it.',
-      'Wrote the marketing plan (SWOT, buyer personas, competitive analysis, sales funnel and channels) and a Mailchimp drip campaign with conversion tracking.',
+      'Wrote the marketing plan (SWOT, personas, competitors, funnel and channels) and a Mailchimp drip campaign with conversion tracking.',
     ],
   },
   {
@@ -122,7 +122,7 @@ export const experience: Role[] = [
     dates: 'Nov 2019 – Jun 2021',
     location: 'New Orleans',
     highlights: [
-      'Turned client goals into SEO and paid search strategy for finance, legal, medical and higher ed accounts at $5K to $10K a month, with the analytics in place to track and show results.',
+      'Turned client goals into search strategy for finance, legal, medical and higher ed accounts at $5K to $10K a month, and set up analytics to prove results.',
       'Met with clients regularly, explained results in plain language and came ready for their questions and pushback.',
       'Palo Alto University: averaged 272 inquiries a month in Q2 and Q3 2020, 49% more than 2019 and above goal.',
       'Plastic surgery practice: raised marketing ROI to 873% in 2020, grew revenue 35% over 2019 and beat the patient inquiry goal by 57%.',
@@ -139,7 +139,7 @@ export const experience: Role[] = [
       'Kept the tasks, deadlines and reporting schedules for up to 20 direct and 50+ white-label clients, so account managers could focus on strategy.',
       'Scoped work for the fulfillment teams clearly enough to leave little room for guessing, and took notes in client meetings.',
       'Ran Search Influence’s own blog: editorial calendar, up to 6 posts a month, guidelines and edits.',
-      'New Orleans City Park: led stakeholder interviews, co-wrote the website RFP and coordinated the Vote Parks & Rec millage campaign, which passed and won two awards.',
+      'New Orleans City Park: led stakeholder interviews, co-wrote the website RFP and coordinated the winning Vote Parks & Rec millage campaign.',
     ],
   },
 ];
