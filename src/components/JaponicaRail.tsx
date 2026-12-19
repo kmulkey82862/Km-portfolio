@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
 import ClothingRailHero, { type RailGarment } from '@/components/ui/product-rail-gallery';
 
-// Cut-outs live in public/media/japonica, each on the rail's 200 × 285 photo canvas (800 × 1141 px).
-// Backs are the same photo with the print removed, so front and back turn at the same size.
+// Cut-outs live in public/media/japonica on the rail's full 200 × 310 box (800 × 1240 px), with the
+// hanger baked in: on the front it shows through the neck opening, on the back only the hook shows.
+// Backs are the same photo with the print and front collar removed, so both sides turn at the same size.
 const src = (slug: string, side: 'front' | 'back') => `/media/japonica/${slug}-${side}.webp`;
 
-const piece = (slug: string, item: Omit<RailGarment, 'id' | 'image' | 'backImage'>, printOnBack = false): RailGarment => ({
+// The hoodie's print is on its back, so its "front" file is the printed side and it hangs print side out.
+const piece = (slug: string, item: Omit<RailGarment, 'id' | 'image' | 'backImage'>): RailGarment => ({
   id: slug,
   ...item,
-  // The hoodie's print is on the back, so it hangs print side out.
-  image: src(slug, printOnBack ? 'back' : 'front'),
-  backImage: src(slug, printOnBack ? 'front' : 'back'),
+  image: src(slug, 'front'),
+  backImage: src(slug, 'back'),
 });
 
 export const japonicaItems: RailGarment[] = [
@@ -20,7 +21,7 @@ export const japonicaItems: RailGarment[] = [
   piece('olive-tee', { name: 'Tee · Olive', kind: 'tee', color: '#7B7A5C', description: 'Pink inline logo with the tagline between two rules.', details: ['Front print'] }),
   piece('white-ringer', { name: 'Ringer tee · White and navy', kind: 'tee', color: '#EEEDEA', trim: '#24305E', description: 'One-line logo in slate on a white ringer with navy trim.', details: ['Ringer', 'Front print'] }),
   piece('midnight-box-tee', { name: 'Tee · Midnight, boxed logo', kind: 'tee', color: '#1E2640', description: 'Mauve boxed logo on midnight navy.', details: ['Front print'] }),
-  piece('olive-hoodie', { name: 'Hoodie · Olive', kind: 'hoodie', color: '#6F7560', description: 'Charcoal boxed logo across the back.', details: ['Back print'] }, true),
+  piece('olive-hoodie', { name: 'Hoodie · Olive', kind: 'hoodie', color: '#6F7560', description: 'Charcoal boxed logo across the back.', details: ['Back print'] }),
   piece('gold-dog-park', { name: 'Daisy Dog Park tee · Gold', kind: 'tee', color: '#D9B867', description: 'Brown Daisy Dog Park lockup with the park name and 1333 Japonica St. address in navy.', details: ['Front print'] }),
   piece('black-dog-park', { name: 'Daisy Dog Park tee · Black', kind: 'tee', color: '#1D1D1D', description: 'White Daisy Dog Park lockup with the address in pink.', details: ['Front print'] }),
 ];
@@ -41,7 +42,7 @@ export default function JaponicaRail() {
         <span className="dgroup__count">{japonicaItems.length} pieces</span>
       </header>
       <div className="jrail__stage">
-        {ready && <ClothingRailHero items={japonicaItems} hanger="wood" caption="Hover or tap a piece to turn it. Click to see the front and back." />}
+        {ready && <ClothingRailHero items={japonicaItems} hanger="none" caption="Hover or tap a piece to turn it. Click to see the front and back." />}
       </div>
     </section>
   );
