@@ -22,32 +22,18 @@ export const experience: Role[] = [
     company: 'ARB Meetings & Events',
     dates: 'Jan 2026 – Oct 2026',
     location: 'New Orleans',
-    groups: [
-      {
-        heading: 'AI and systems',
-        bullets: [
-          'Connected Claude to Monday.com and the company server in Google Drive, which held every client file since the company began. It became the home base for client work: drafting deliverables, client emails and records, and keeping timelines and statuses current with full context, not just what someone pasted in.',
-          'For a conference’s marketing timeline, it worked from last year’s timeline and Monday board, suggested additions, flagged what was waiting on the client, and drafted the client email, the Monday update and a branded Google Sheet. A scheduled task then matched each client email to its topic and updated the sheet and board, leaving a record for next year.',
-          'Tested what Claude Team could do, then showed the 10-person staff and got them using it. Built automations that turn Zoom summaries into Monday.com project updates, saving an estimated 1.5 to 2.5 hours per person each week.',
-        ],
-      },
-      {
-        heading: 'Event tools',
-        bullets: [
-          'Built a free receipt tool in Google Apps Script after reimbursable receipts went unbilled. Snap a photo, check the text it pulls out, and it logs the expense by person and files the image in the client’s folder.',
-          'Built a social media graphic generator for FIMCON speakers in an afternoon with Claude, rather than share a Canva template. A hidden page on the conference site held 100+ graphics loaded from the speaker list and sessions, kept current as the schedule changed. Speakers found their name, added a headshot and downloaded, with names resized to fit.',
-          'Built the FIMCON, NAMPI and NAMD conference apps in vFairs’ app builder, including branded photo booth frames for FIMCON and NAMPI. FIMCON’s app reached 75.1% adoption, 1.5x the benchmark.',
-          'Ran post-event surveys in Jotform, timed across a push notification, an in-app button, an evening email and a reminder. Wrote the outcome reports for steering committees, funders and staff, including a 39-page report from 9 data sources.',
-        ],
-      },
-      {
-        heading: 'Marketing',
-        bullets: [
-          'Designed FIMCON’s social media toolkit in Canva for its first year, with versions for attendees, sponsors and funders, and speakers: “I’m attending” graphics in 2 or 3 styles, optional captions and the official hashtag.',
-          'Ran 30 Brevo campaigns at a 98.1% delivery rate and 39.8% click-to-open rate, more than 2x the industry average. One press release earned 559 media pickups, including AP News.',
-          'Built the audience personas, funnel strategy and website for a chronic disease convention, and directed photography at 3 of 4 on-site conferences.',
-        ],
-      },
+    highlights: [
+      'Rolled out Claude Team to a 10-person staff and connected it to the company’s client files and Monday.com.',
+      'Used Claude to draft client emails, marketing timelines and Monday.com updates from each client’s full history.',
+      'Set up scheduled tasks that matched client emails to timeline topics and kept the client sheet and Monday board current.',
+      'Built automations that turned Zoom summaries into Monday.com updates, saving an estimated 1.5 to 2.5 hours per person a week.',
+      'Built a receipt logger in Google Apps Script so reimbursable expenses were logged by person and filed to the client’s folder.',
+      'Built a self-serve page where 100+ FIMCON speakers made a branded LinkedIn graphic with their own headshot.',
+      'Built the FIMCON, NAMPI and NAMD event apps in vFairs. FIMCON’s app reached 75.1% adoption, 1.5x the benchmark.',
+      'Designed the FIMCON social media toolkit in Canva, with graphics and captions for attendees, sponsors and speakers.',
+      'Ran 30 Brevo campaigns at a 39.8% click-to-open rate, over 2x the industry average. A press release earned 559 pickups, including AP News.',
+      'Wrote post-event survey reports for steering committees and funders, including a 39-page report from 9 data sources.',
+      'Built the audience personas, funnel strategy and website for a chronic disease convention.',
     ],
   },
   {
@@ -56,23 +42,14 @@ export const experience: Role[] = [
     company: 'Comeaux Furniture, Appliance & Mattress',
     dates: 'Feb 2024 – Jul 2025',
     location: 'Metairie',
-    groups: [
-      {
-        heading: 'Marketing',
-        bullets: [
-          'Planned and wrote the store’s social posts. Created “Gotta Go,” a recurring clearance segment built on the “Gotta go to Comeaux” line from the store’s old commercials. Shot the photos, cut out the furniture for collage-style layouts and edited every video by hand.',
-          'Ran all of the store’s Google Ads, at $2K to $15K a month. Moved campaigns to Performance Max, cut what wasn’t converting and rewrote ad copy. Conversions rose 65% year over year at 62% lower cost per conversion.',
-          'Maintained the website and its SEO. When the store closed, built comeauxwarranty.com on Squarespace with the general manager, so customers could still find their furniture and appliance warranty information.',
-        ],
-      },
-      {
-        heading: 'Systems and IT',
-        bullets: [
-          'Wrote a Google Apps Script that compared the website’s listings with the inventory system’s report, hundreds of pages long, and flagged what to take down. Matching them by hand had taken my predecessor about a week. The script ran in about 30 seconds, and with QA the job took an afternoon.',
-          'The store’s only in-house IT person, with no handoff notes. Dug through thousands of server files to fix problems, kept what I found in a reference binder and wrote a guide for the owners when the store closed. Ran staff support and the network, with an outside IT company for heavier work.',
-          'Built dashboards and automated reporting in Narrative BI and Google Sheets, cutting quarterly inventory QA from 24 hours to under one.',
-        ],
-      },
+    highlights: [
+      'Ran Google Ads at $2K to $15K a month. Conversions rose 65% year over year at 62% lower cost per conversion.',
+      'Planned and wrote the store’s social posts, including “Gotta Go,” a recurring clearance video series. Shot and edited every video.',
+      'Maintained the website and its SEO, and built comeauxwarranty.com on Squarespace when the store closed.',
+      'Wrote a Google Apps Script that matched website listings to inventory, turning a week of manual checking into an afternoon.',
+      'Served as the only in-house IT person, covering staff support and the network, with an outside firm for larger jobs.',
+      'Started with no handoff notes. Documented the systems in a reference binder and wrote an IT guide for the owners at closing.',
+      'Built dashboards in Narrative BI and Google Sheets that cut quarterly inventory QA from 24 hours to under one.',
     ],
   },
   {
@@ -82,10 +59,10 @@ export const experience: Role[] = [
     dates: 'Oct 2022 – Jul 2023',
     location: 'New Orleans',
     highlights: [
-      'The agency’s first and only SEO specialist. Scoped every SEO project, set its deliverables and ran it through delivery.',
-      'Set the KPIs and measurement plan for client work, and rebuilt client reporting in Looker Studio and Supermetrics, saving 4 to 5 hours per report.',
-      'Co-managed paid media on Google Ads and Meta for healthcare (LCMC), gaming, legal and hospitality clients.',
-      'Used ChatGPT and Kyber.ai to plan and produce branded video for clients, and looked for daily tasks the team could automate.',
+      'Was the agency’s first SEO specialist and ran every SEO project from scope through delivery.',
+      'Set KPIs for client work and rebuilt reporting in Looker Studio and Supermetrics, saving 4 to 5 hours per report.',
+      'Co-managed Google Ads and Meta campaigns for healthcare (LCMC), gaming, legal and hospitality clients.',
+      'Planned and produced branded client video with ChatGPT and Kyber.ai.',
     ],
   },
   {
@@ -95,9 +72,10 @@ export const experience: Role[] = [
     dates: 'Dec 2021 – Oct 2022',
     location: 'Remote',
     highlights: [
-      'Qualified inbound leads, set meetings for the sales executives and kept every lead and deal current in the CRM.',
-      'Built proposals and presentations from client performance data, and pulled sales data for the team’s daily meetings.',
-      'Set up lead nurture workflows in HubSpot, built landing pages and emails in HubSpot and Unbounce, and kept the company blog running.',
+      'Qualified inbound leads, booked meetings for the sales team and kept every lead and deal current in the CRM.',
+      'Built sales proposals and presentations from client performance data.',
+      'Set up HubSpot lead nurture workflows and built landing pages and emails in HubSpot and Unbounce.',
+      'Kept the company blog running.',
     ],
   },
   {
@@ -108,11 +86,11 @@ export const experience: Role[] = [
     dates: 'Jun 2021 – Oct 2021',
     location: 'Hammond and New Orleans',
     highlights: [
-      'Led the brand from the start. The name was settled in my first days, and I set its voice, look, tone and positioning.',
-      'Ran a 99designs logo project through review and approval, hired a freelance designer I knew, and produced the collateral: brochure, promotional materials, a branded stand-up display, mouse pads, notepads and water bottles.',
-      'Worked closely with the agency that built the website, which grew from one landing page to twelve, and wrote most of its content.',
-      'Set up Pipedrive as the base for lead generation and sales, and trained the sales team on it.',
-      'Wrote the marketing plan (SWOT, personas, competitors, funnel and channels) and a Mailchimp drip campaign with conversion tracking.',
+      'Led the Cura OS brand from the first week, setting its voice, look and positioning.',
+      'Ran the 99designs logo project and produced all collateral, from brochures and a stand-up display to branded water bottles.',
+      'Wrote most of the website copy, working with the agency that grew the site from one page to twelve.',
+      'Set up Pipedrive for lead generation and sales, and trained the sales team on it.',
+      'Wrote the marketing plan and a Mailchimp drip campaign with conversion tracking.',
     ],
   },
   {
@@ -122,11 +100,11 @@ export const experience: Role[] = [
     dates: 'Nov 2019 – Jun 2021',
     location: 'New Orleans',
     highlights: [
-      'Turned client goals into search strategy for finance, legal, medical and higher ed accounts at $5K to $10K a month, and set up analytics to prove results.',
-      'Met with clients regularly, explained results in plain language and came ready for their questions and pushback.',
-      'Palo Alto University: averaged 272 inquiries a month in Q2 and Q3 2020, 49% more than 2019 and above goal.',
-      'Plastic surgery practice: raised marketing ROI to 873% in 2020, grew revenue 35% over 2019 and beat the patient inquiry goal by 57%.',
-      'Trained in Lean. Wrote and kept up 20 training modules using Information Mapping, and built Zapier workflows for lead handling.',
+      'Managed SEO and paid search for finance, legal, medical and higher ed clients at $5K to $10K a month.',
+      'Turned client goals into strategy, set up the analytics to track it and explained results in plain language.',
+      'Palo Alto University: 272 inquiries a month in Q2 and Q3 2020, up 49% over 2019 and above goal.',
+      'Plastic surgery practice: 873% marketing ROI in 2020, with revenue up 35% and inquiries 57% over goal.',
+      'Trained in Lean. Wrote 20 training modules and built Zapier workflows for lead handling.',
     ],
   },
   {
@@ -136,10 +114,10 @@ export const experience: Role[] = [
     dates: 'Sep 2018 – Nov 2019',
     location: 'New Orleans',
     highlights: [
-      'Kept the tasks, deadlines and reporting schedules for up to 20 direct and 50+ white-label clients, so account managers could focus on strategy.',
-      'Scoped work for the fulfillment teams clearly enough to leave little room for guessing, and took notes in client meetings.',
-      'Ran Search Influence’s own blog: editorial calendar, up to 6 posts a month, guidelines and edits.',
-      'New Orleans City Park: led stakeholder interviews, co-wrote the website RFP and coordinated the winning Vote Parks & Rec millage campaign.',
+      'Kept tasks, deadlines and reporting schedules for up to 20 direct and 50+ white-label clients.',
+      'Scoped tasks for the fulfillment teams and took notes in client meetings for account managers.',
+      'Ran the company blog: editorial calendar, up to 6 posts a month, guidelines and edits.',
+      'New Orleans City Park: led stakeholder interviews, co-wrote the website RFP and coordinated the winning Vote Parks & Rec campaign.',
     ],
   },
 ];

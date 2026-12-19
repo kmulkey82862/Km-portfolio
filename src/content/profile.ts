@@ -6,7 +6,7 @@ export const profile = {
   positioning: 'AI Operations & Marketing Systems',
   // Résumé summary, verbatim.
   summary:
-    'I do a lot with what a team already has. When there’s no ready-made fix, I build one from tools the company already pays for, like a free Google Apps Script tool or Claude connected to the files and boards people already use. Hands-on with generative AI since 2023 and in marketing since 2018, at agencies and in-house: SEO, paid search, email, reporting and CRM for healthcare, legal, finance, higher ed, retail and conferences.',
+    'Marketing operations professional working at agencies and in-house since 2018. Sets up and runs the systems a team works from, including Monday.com, HubSpot, Pipedrive, Brevo and Google Workspace, and rolled out Claude Team company-wide. Builds no-cost tools in Google Apps Script when nothing off the shelf fits. Background in SEO, paid search, email and reporting for healthcare, legal, finance, higher ed, retail and conference clients.',
   email: 'contactkmulkey@gmail.com',
   location: 'New Orleans, LA',
   workStyle: 'Remote or hybrid',
