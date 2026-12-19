@@ -1,2 +1,2 @@
-space left at the bottom of each page (px): [ { page: 1, room: 341 }, { page: 2, room: 16 } ]
+space left at the bottom of each page (px): [ { page: 1, room: 92 }, { page: 2, room: 250 } ]
 wrote /home/runner/work/Km-portfolio/Km-portfolio/public/Katelyn_Mulkey_Resume.pdf
