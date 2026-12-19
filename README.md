@@ -24,7 +24,7 @@ The Work page has six sections, organized by type of work:
 | Websites | `arbSites` and `freelanceSites` in `projects.ts`, plus the Comeaux warranty and Vermin Mother galleries |
 | Social media & video | Comeaux social, Sewing Machine Outlet, music promos, Depostrike (`driveGallery.ts`) |
 | Email | The ARB email carousel (`emails.ts`) and Comeaux email banners |
-| Brand & design | Cura OS, HNOC, Comeaux infographics |
+| Brand & design | Japonica Works clothing rail (`src/components/JaponicaRail.tsx`), Cura OS, HNOC, Comeaux infographics |
 
 The hero has one fabric square per section, in `src/components/Hero.tsx`.
 
@@ -145,3 +145,9 @@ Don't publish client logos, client names on assets, real people's names, or clie
 - **Client materials stay out until permission is confirmed.** Prefer public finals, anonymized versions, or blurred screenshots.
 - **ARB sites link to archived copies of Katelyn's HTML, not the live sites,** because others keep editing the live versions.
 - **The in-progress AI time tracker is intentionally not presented** as a finished tool.
+
+## Tailwind and shadcn components
+
+`src/components/ui/` holds shadcn-style components (`components.json`, `@/` import alias). Tailwind v4 is loaded from `src/styles/tailwind.css` for those files only: there's no global preflight, and utilities are generated only from `src/components/ui`, so the rest of the site's CSS is unaffected. The shadcn colour tokens (`--color-foreground` and so on) map to the site's own variables, so light and dark mode follow the site.
+
+The clothing rail (`ui/product-rail-gallery.tsx`) shows the Japonica Works pieces from `public/media/japonica/`. Each piece has a front and a back image on an 800 × 1141 transparent canvas, scaled to the same width so pieces don't change size as they turn. The backs are the front photos with the print removed. To add a piece, add both images and an entry in `JaponicaRail.tsx`.

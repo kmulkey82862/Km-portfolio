@@ -7,6 +7,7 @@ import './styles/global.css';
 import './styles/home.css';
 import './styles/lab.css';
 import './styles/swatches.css';
+import './styles/tailwind.css';
 import App from './App';
 
 // The `hn` class tightens display tracking for Helvetica Now Display.

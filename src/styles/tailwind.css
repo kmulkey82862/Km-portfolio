@@ -1,0 +1,62 @@
+/*
+ * Tailwind for the shadcn-style components in src/components/ui only.
+ * No preflight: the rest of the site keeps its own reset and styles.
+ * source(none) + @source keep Tailwind from turning the site's own class names
+ * (wrap, section, hidden...) into utilities.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import 'tw-animate-css';
+@source '../components/ui';
+
+/* shadcn tokens, mapped onto the site's own colours so light and dark mode follow the site. */
+:root {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--bg);
+  --color-card-foreground: var(--ink);
+  --color-muted: var(--bg-soft);
+  --color-muted-foreground: var(--ink-soft);
+  --color-border: var(--line);
+  --color-ring: var(--accent);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--bg);
+  --color-card-foreground: var(--ink);
+  --color-muted: var(--bg-soft);
+  --color-muted-foreground: var(--ink-soft);
+  --color-border: var(--line);
+  --color-ring: var(--accent);
+}
+
+/*
+ * The slice of Tailwind's preflight these components rely on, scoped to the rail and its
+ * detail view (portalled to <body>). Layered, so Tailwind utilities still win over it.
+ */
+@layer base {
+  :is([data-slot='clothing-rail-hero'], [aria-labelledby$='-detail-title']),
+  :is([data-slot='clothing-rail-hero'], [aria-labelledby$='-detail-title']) *,
+  :is([data-slot='clothing-rail-hero'], [aria-labelledby$='-detail-title']) ::before,
+  :is([data-slot='clothing-rail-hero'], [aria-labelledby$='-detail-title']) ::after {
+    box-sizing: border-box;
+    border: 0 solid;
+    margin: 0;
+    padding: 0;
+  }
+  :is([data-slot='clothing-rail-hero'], [aria-labelledby$='-detail-title']) button {
+    appearance: none;
+    background-color: transparent;
+    font: inherit;
+    color: inherit;
+  }
+  :is([data-slot='clothing-rail-hero'], [aria-labelledby$='-detail-title']) ul {
+    list-style: none;
+  }
+  :is([data-slot='clothing-rail-hero'], [aria-labelledby$='-detail-title']) :is(img, svg) {
+    display: block;
+  }
+}
