@@ -10,6 +10,8 @@ const SpeakerGraphic = lazy(() => import('./pages/lab/SpeakerGraphic'));
 const LogoResizer = lazy(() => import('./pages/lab/LogoResizer'));
 const ClientDigest = lazy(() => import('./pages/lab/ClientDigest'));
 const SessionArchive = lazy(() => import('./pages/lab/SessionArchive'));
+// Standalone demo page, shared by link: no site header or footer.
+const JaponicaDemo = lazy(() => import('./pages/JaponicaDemo'));
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -25,6 +27,14 @@ function ScrollManager() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  if (pathname.replace(/\/+$/, '') === '/japonica-rail') {
+    return (
+      <Suspense fallback={null}>
+        <JaponicaDemo />
+      </Suspense>
+    );
+  }
   return (
     <Layout>
       <ScrollManager />

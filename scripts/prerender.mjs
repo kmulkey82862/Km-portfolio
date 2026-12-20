@@ -10,7 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrDir = join(root, 'dist-ssr');
 
-const { render, headTags, pages, notFoundMeta, SITE_URL } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
+const { render, headTags, pages, unlistedPages, notFoundMeta, SITE_URL } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 if (!template.includes('<!--app-head-->') || !template.includes('<!--app-html-->')) {
   throw new Error('dist/index.html is missing the <!--app-head--> / <!--app-html--> markers');
@@ -30,6 +30,7 @@ async function emit(url, meta, file) {
 }
 
 for (const p of pages) await emit(p.path, p, fileFor(p.path));
+for (const p of unlistedPages) await emit(p.path, p, fileFor(p.path));
 await emit('/404', notFoundMeta, '404.html');
 
 const today = new Date().toISOString().slice(0, 10);

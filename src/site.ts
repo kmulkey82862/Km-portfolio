@@ -27,6 +27,8 @@ export type PageMeta = {
   description: string;
   /** Social card description; falls back to description. */
   ogDescription?: string;
+  /** Kept out of search and the sitemap: pages shared by link only. */
+  noindex?: boolean;
 };
 
 const page = (path: string, name: string | undefined, description: string, ogDescription?: string): PageMeta => ({
@@ -43,11 +45,16 @@ export const pages: PageMeta[] = [
   ...labDemos.map((d) => page(`/lab/${d.slug}`, d.title, d.blurb)),
 ];
 
+/** Pages shared by direct link only: prerendered, but not in the sitemap and marked noindex. */
+export const unlistedPages: PageMeta[] = [
+  { ...page('/japonica-rail', 'Japonica Works clothing rail', 'Interactive clothing rail with the Japonica Works shirt and hoodie mockups.'), noindex: true },
+];
+
 export const notFoundMeta: PageMeta = page('/404', 'Not found', 'This page doesn’t exist.');
 
 export function metaFor(pathname: string): PageMeta {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-  return pages.find((p) => p.path === path) ?? notFoundMeta;
+  return pages.find((p) => p.path === path) ?? unlistedPages.find((p) => p.path === path) ?? notFoundMeta;
 }
 
 export const absoluteUrl = (path: string) => SITE_URL + (path === '/' ? '/' : path);
@@ -80,6 +87,7 @@ export function headTags(meta: PageMeta): string {
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
     isNotFound ? `<meta name="robots" content="noindex" />` : `<link rel="canonical" href="${url}" />`,
+    meta.noindex ? `<meta name="robots" content="noindex" />` : '',
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
     `<meta property="og:title" content="${esc(meta.title)}" />`,
