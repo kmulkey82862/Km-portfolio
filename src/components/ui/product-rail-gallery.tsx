@@ -51,6 +51,10 @@ export interface ClothingRailHeroProps extends React.ComponentProps<"section"> {
   hanger?: "wood" | "matte" | "none";
   labels?: ClothingRailHeroLabels;
   onOpenChange?: (index: number | null) => void;
+  /** Piece turned to the front before the visitor interacts. */
+  defaultActive?: number;
+  /** Below this garment height (px) the rail becomes a one-at-a-time carousel. Lower it to keep the whole rail on small screens. */
+  minRailHeight?: number;
 }
 
 const VB_W = 200;
@@ -535,6 +539,8 @@ export function ClothingRailHero({
   hanger = "wood",
   labels = DEFAULT_LABELS,
   onOpenChange,
+  defaultActive,
+  minRailHeight = MIN_WIDE_H,
   className,
   ...rest
 }: ClothingRailHeroProps) {
@@ -551,7 +557,7 @@ export function ClothingRailHero({
   const tags = React.useRef([] as (HTMLSpanElement | null)[]);
   const sim = React.useRef(emptySim());
   const [size, setSize] = React.useState({ width: 0, h: 300, carousel: false });
-  const [active, setActive] = React.useState(null as number | null);
+  const [active, setActive] = React.useState((defaultActive ?? null) as number | null);
   const [focusIndex, setFocusIndex] = React.useState(0);
   const [openIndex, setOpenIndex] = React.useState(null as number | null);
   const [reduced, setReduced] = React.useState(false);
@@ -584,7 +590,7 @@ export function ClothingRailHero({
       const restK = footprint(1, REST, sideW) + GAP;
       const activeK = footprint(1, 0, sideW) + GAP;
       const fit = (width - 24) / (count * restK + (activeK - restK));
-      const carousel = fit < MIN_WIDE_H;
+      const carousel = fit < minRailHeight;
       const h = carousel ? Math.min(CAROUSEL_H, Math.max(220, width * 0.86)) : Math.min(MAX_H, fit);
       setSize((old) => (Math.abs(old.width - width) < 0.5 && old.carousel === carousel && Math.abs(old.h - h) < 0.5 ? old : { width, h: Math.round(h), carousel }));
     };
@@ -592,7 +598,7 @@ export function ClothingRailHero({
     const observer = new ResizeObserver((entries) => { const box = entries[0]; if (box) measure(box.contentRect.width); });
     observer.observe(stage);
     return () => observer.disconnect();
-  }, [count]);
+  }, [count, minRailHeight]);
 
   const targets = React.useCallback((h: number, width: number, carousel: boolean, front: number | null) => {
     const feet = items.map((_, i) => footprint(h, i === front ? 0 : REST, sideWidths[i]) + h * GAP);

@@ -43,7 +43,7 @@ export default function JaponicaRail() {
         <span className="dgroup__count">{japonicaItems.length} pieces</span>
       </header>
       <div className="jrail__stage">
-        {ready && <ClothingRailHero items={japonicaItems} hanger="none" caption="Hover or tap a piece to turn it. Click to see the front and back." />}
+        {ready && <ClothingRailHero items={japonicaItems} hanger="none" defaultActive={0} minRailHeight={110} caption="Hover or tap a piece to turn it. Click to see the front and back." />}
       </div>
     </section>
   );
