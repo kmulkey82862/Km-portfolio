@@ -6,7 +6,7 @@ export const profile = {
   positioning: 'AI Operations & Marketing Systems',
   // Résumé summary, verbatim.
   summary:
-    'Marketing operations professional working at agencies and in-house since 2018. Sets up and runs the systems a team works from, including Monday.com, HubSpot, Pipedrive, Brevo and Google Workspace, and rolled out Claude Team company-wide. Builds no-cost tools in Google Apps Script when nothing off the shelf fits. Background in SEO, paid search, email and reporting for healthcare, legal, finance, higher ed, retail and conference clients.',
+    'Digital marketer with experience at agencies and in-house since 2018: SEO, paid search, email, social media, content and brand. Has run Google Ads budgets up to $15K a month and managed campaigns for healthcare, legal, finance, higher ed, retail and conference clients. Also sets up the tools behind the marketing, from CRMs and Monday.com to Claude and no-cost Google Apps Script tools.',
   email: 'contactkmulkey@gmail.com',
   location: 'New Orleans, LA',
   workStyle: 'Remote or hybrid',
