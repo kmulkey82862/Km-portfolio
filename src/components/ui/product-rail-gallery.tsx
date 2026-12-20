@@ -55,6 +55,8 @@ export interface ClothingRailHeroProps extends React.ComponentProps<"section"> {
   defaultActive?: number;
   /** Below this garment height (px) the rail becomes a one-at-a-time carousel. Lower it to keep the whole rail on small screens. */
   minRailHeight?: number;
+  /** Garment height in the carousel as a share of its width. Lower it to show more of the neighbouring pieces. */
+  carouselScale?: number;
 }
 
 const VB_W = 200;
@@ -541,6 +543,7 @@ export function ClothingRailHero({
   onOpenChange,
   defaultActive,
   minRailHeight = MIN_WIDE_H,
+  carouselScale = 0.86,
   className,
   ...rest
 }: ClothingRailHeroProps) {
@@ -591,14 +594,14 @@ export function ClothingRailHero({
       const activeK = footprint(1, 0, sideW) + GAP;
       const fit = (width - 24) / (count * restK + (activeK - restK));
       const carousel = fit < minRailHeight;
-      const h = carousel ? Math.min(CAROUSEL_H, Math.max(220, width * 0.86)) : Math.min(MAX_H, fit);
+      const h = carousel ? Math.min(CAROUSEL_H, Math.max(200, width * carouselScale)) : Math.min(MAX_H, fit);
       setSize((old) => (Math.abs(old.width - width) < 0.5 && old.carousel === carousel && Math.abs(old.h - h) < 0.5 ? old : { width, h: Math.round(h), carousel }));
     };
     measure(stage.clientWidth);
     const observer = new ResizeObserver((entries) => { const box = entries[0]; if (box) measure(box.contentRect.width); });
     observer.observe(stage);
     return () => observer.disconnect();
-  }, [count, minRailHeight]);
+  }, [count, minRailHeight, carouselScale]);
 
   const targets = React.useCallback((h: number, width: number, carousel: boolean, front: number | null) => {
     const feet = items.map((_, i) => footprint(h, i === front ? 0 : REST, sideWidths[i]) + h * GAP);
@@ -608,7 +611,12 @@ export function ClothingRailHero({
       xs[centre] = width / 2;
       for (let i = centre + 1; i < feet.length; i++) xs[i] = (xs[i - 1] ?? 0) + ((feet[i - 1] ?? 0) + (feet[i] ?? 0)) / 2;
       for (let i = centre - 1; i >= 0; i--) xs[i] = (xs[i + 1] ?? 0) - ((feet[i + 1] ?? 0) + (feet[i] ?? 0)) / 2;
-      return xs;
+      // Near either end, slide the row so the rail isn't left half empty: more neighbours stay in view.
+      const pad = 12;
+      const left = (xs[0] ?? 0) - (feet[0] ?? 0) / 2 - pad;
+      const right = width - pad - ((xs[feet.length - 1] ?? 0) + (feet[feet.length - 1] ?? 0) / 2);
+      const shift = left > 0 ? -Math.min(left, Math.max(0, -right)) : right > 0 ? Math.min(right, Math.max(0, -left)) : 0;
+      return xs.map((x) => x + shift);
     }
     const total = feet.reduce((sum, f) => sum + f, 0);
     let cursor = (width - total) / 2;

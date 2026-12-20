@@ -1662,7 +1662,7 @@
 /* Japonica Works clothing rail (src/components/JaponicaRail.tsx) */
 .jrail__stage {
   /* Reserve the rail's height before it mounts so the page doesn't jump. */
-  min-height: clamp(300px, 46vw, 620px);
+  min-height: clamp(380px, 46vw, 620px);
   margin-top: 8px;
 }
 .jrail__stage [data-slot='clothing-rail-hero'] {
