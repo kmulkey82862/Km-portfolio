@@ -1,58 +1,10 @@
 {
- "navy-tee": {
-  "uid": "6ed993ab",
-  "xl": 422.5,
-  "xr": 662.5,
-  "ye": 156.0,
-  "yc": 204.0
- },
- "olive-tee": {
-  "uid": "4c14d5b7",
-  "xl": 430.5,
-  "xr": 665.5,
-  "ye": 169.0,
-  "yc": 209.0
- },
- "black-box-tee": {
-  "uid": "14203269",
-  "xl": 418.5,
-  "xr": 673.5,
-  "ye": 204.0,
-  "yc": 249.0
- },
- "midnight-box-tee": {
-  "uid": "46a698e0",
-  "xl": 428.0,
-  "xr": 668.0,
-  "ye": 198.0,
-  "yc": 265.0
- },
- "white-ringer": {
-  "uid": "7b0ea834",
-  "xl": 406.5,
-  "xr": 676.5,
-  "ye": 157.0,
-  "yc": 221.0
- },
- "orchid-crop": {
-  "uid": "33a82582",
-  "xl": 427.0,
-  "xr": 682.0,
-  "ye": 248.0,
-  "yc": 335.0
- },
- "gold-dog-park": {
-  "uid": "d313df37",
-  "xl": 422.5,
-  "xr": 667.5,
-  "ye": 200.0,
-  "yc": 240.0
- },
- "black-dog-park": {
-  "uid": "39b0d2ce",
-  "xl": 418.0,
-  "xr": 678.0,
-  "ye": 123.0,
-  "yc": 168.0
- }
+ "orchid-crop": {"xl": 400, "xr": 692, "ye": 262, "yb": 400, "fab_tol": 50},
+ "navy-tee": {"xl": 388, "xr": 684, "ye": 228, "yb": 348},
+ "olive-tee": {"xl": 383, "xr": 705, "ye": 238, "yb": 392},
+ "black-box-tee": {"xl": 405, "xr": 690, "ye": 252, "yb": 352},
+ "black-dog-park": {"xl": 398, "xr": 692, "ye": 250, "yb": 350},
+ "midnight-box-tee": {"xl": 393, "xr": 692, "ye": 250, "yb": 350},
+ "gold-dog-park": {"xl": 398, "xr": 697, "ye": 258, "yb": 390, "fab_tol": 28},
+ "white-ringer": {"xl": 180, "xr": 372, "ye": 116, "yb": 196}
 }

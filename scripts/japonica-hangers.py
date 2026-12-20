@@ -1,206 +1,236 @@
-"""Hang each garment on a baked-in hanger.
+"""Japonica rail images: front, side and back of each piece on one 800 x 1240 canvas.
 
-Output: 800 x 1240 transparent webp per side (the rail's full 200 x 310 box at 4x, used with
-hanger="none"). The hook's curl sits at the top of the canvas, on the rail.
-
-Front of a tee: inner back of the neck -> hanger -> rest of the shirt, so the bar shows only
-through the neck opening, in front of the tag, and its ends stay hidden inside the shoulders.
-Back of a tee: hanger -> shirt, with the neck opening and front collar filled in as fabric so it
-reads as the back. Hoodie: hanger behind the whole piece on both sides.
+usage: python3 scripts/japonica-cutouts.py <upload folder> <work folder>
+       python3 scripts/japonica-hangers.py <upload folder> <work folder> public/media/japonica
+(numpy, scipy, pillow). The canvas is the rail's full 200 x 310 box at 4x, used with hanger="none".
+Fronts are the supplied photos with every hook swapped for the same one (from the navy tee).
+Sides come from the full rail photo. Backs are the fronts with the print, front collar and tag
+replaced by plain fabric and a back collar band, with the hanger drawn behind the shirt.
 """
-import json, sys, numpy as np
+import json, sys, os, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
-from scipy.spatial import cKDTree
-
-import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from japonica_garmentlib import clean, plain_back, normconv  # noqa: E402
+from japonica_garmentlib import plain_back, hoodie_plain  # noqa: E402
 
-# usage: python3 scripts/japonica-hangers.py <folder of source PNG cut-outs> public/media/japonica
-# (needs numpy, scipy, pillow). Source files are named <id>-image.png as listed in ITEMS.
-UP = sys.argv[1]
-OUT = sys.argv[2]
-# Neck opening per tee, in source-image pixels: xl/xr ends of the opening, ye its top, yc its lowest point.
-NECK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'japonica-necks.json')))
+U = sys.argv[1]; WORK = sys.argv[2]; OUT = sys.argv[3]; RING = os.path.join(WORK, 'ringer_cut.png')
 CW, CH = 800, 1240
-GW = 700            # garment width on the canvas
-BAR_Y = 150         # bar centre height on the canvas
-HOOK_R = 17         # hook curl radius
-HOOK_TOP = 3        # top of the curl
-BAR_T = 30          # bar thickness
-
-ITEMS = [
-    ('6ed993ab', 'navy-tee'), ('5b13223d', 'olive-hoodie'), ('4c14d5b7', 'olive-tee'),
-    ('14203269', 'black-box-tee'), ('46a698e0', 'midnight-box-tee'), ('7b0ea834', 'white-ringer'),
-    ('33a82582', 'orchid-crop'), ('d313df37', 'gold-dog-park'), ('39b0d2ce', 'black-dog-park'),
-]
-
-yy, xx = np.mgrid[0:CH, 0:CW]
-rng = np.random.default_rng(5)
+S = 0.78               # source px -> canvas px for the 1086 x 1448 fronts
+RAIL_Y = 88            # rail centre on the canvas (HOOK_TOP 22 of 310)
+HOOK_Y = 66            # top of every hook curl
+FRONTS = {'orchid-crop': 'ac68e48a', 'navy-tee': '0504b112', 'olive-tee': 'ea9cfee4', 'black-box-tee': '8a72462d',
+          'black-dog-park': '765dfa1d', 'olive-hoodie': '6eaed992', 'midnight-box-tee': '966fbb6c', 'gold-dog-park': '100b6447'}
+SIDE_ORDER = ['navy-tee', 'black-box-tee', 'orchid-crop', 'olive-tee', 'white-ringer', 'midnight-box-tee', 'olive-hoodie', 'black-dog-park', 'gold-dog-park']
+NECK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'japonica-necks.json')))
+rng = np.random.default_rng(7)
 
 
-def stroke_field(pts, half):
-    """Distance from each canvas pixel to a polyline, and the signed offset across it (-1 top/left .. 1)."""
-    tree = cKDTree(pts)
-    box = (yy >= pts[:, 1].min() - half - 3) & (yy <= pts[:, 1].max() + half + 3) & (xx >= pts[:, 0].min() - half - 3) & (xx <= pts[:, 0].max() + half + 3)
-    q = np.stack([xx[box], yy[box]], -1).astype(float)
-    d, i = tree.query(q)
-    tang = np.gradient(pts, axis=0)
-    tang /= np.linalg.norm(tang, axis=1, keepdims=True) + 1e-9
-    nrm = np.stack([-tang[:, 1], tang[:, 0]], -1)  # points "down/right"
-    off = ((q - pts[i]) * nrm[i]).sum(-1)
-    D = np.full((CH, CW), 1e9); O = np.zeros((CH, CW)); A = np.zeros((CH, CW))
-    D[box] = d; O[box] = off / half
-    A[box] = np.arange(len(pts))[i] / len(pts)
-    return D, O, A
+def load(path):
+    """Largest opaque piece only. Holes stay holes (the gap inside the hanger's V is see-through)."""
+    a = np.asarray(Image.open(path).convert('RGBA')).astype(float)
+    solid = a[..., 3] > 128
+    lab, n = ndi.label(solid)
+    big = lab == (ndi.sum(solid, lab, range(1, n + 1)).argmax() + 1)
+    a[..., 3] *= ndi.binary_dilation(big, iterations=2)
+    return a, a[..., 3] > 128
 
 
-def mixc(c1, c2, t):
-    return c1 + (c2 - c1) * t[..., None]
+def wood_top(keep, top):
+    w = keep.sum(1)
+    r = top + 40
+    while w[r] < 80: r += 1
+    return r
 
 
-def hanger(cx, clip, collar=True):
-    """RGBA wood bar + chrome hook. clip: where the bar may be drawn (inside the garment)."""
-    rgba = np.zeros((CH, CW, 4))
-    # wood bar: a gentle arch along the shoulders
-    t = np.linspace(0, 1, 600)
-    span = 0.39 * GW
-    p0 = np.array([cx - span, BAR_Y + 62]); p1 = np.array([cx, BAR_Y - 30]); p2 = np.array([cx + span, BAR_Y + 62])
-    bar = ((1 - t) ** 2)[:, None] * p0 + (2 * (1 - t) * t)[:, None] * p1 + (t ** 2)[:, None] * p2
-    D, O, _ = stroke_field(bar, BAR_T / 2)
-    a = np.clip(BAR_T / 2 + 0.7 - D, 0, 1)
-    o = np.clip(O, -1, 1)
-    light = np.array([196, 140, 92.]); mid = np.array([140, 82, 44.]); dark = np.array([84, 46, 22.])
-    col = np.where((o < 0)[..., None], mixc(mid, light, np.clip(-o * 1.4, 0, 1) * (o > -0.85)), mixc(mid, dark, np.clip(o, 0, 1)))
-    grain = ndi.gaussian_filter(rng.normal(0, 1, (CH, CW)), (0.6, 6)) * 10
-    col = col + grain[..., None]
-    rgba[..., :3] = col; rgba[..., 3] = a * clip
-    # chrome hook: stem up from the bar, then a curl over the rail to the right
-    stem = np.stack([np.full(200, cx), np.linspace(BAR_Y - 8, HOOK_TOP + HOOK_R, 200)], -1)
-    ang = np.linspace(np.pi, np.pi * 2.15, 120)
-    curl = np.stack([cx + HOOK_R + HOOK_R * np.cos(ang), HOOK_TOP + HOOK_R + HOOK_R * np.sin(ang)], -1)
-    hook = np.concatenate([stem, curl])
-    D, O, A = stroke_field(hook, 5.0)
-    ha = np.clip(5.7 - D, 0, 1)
-    o = np.clip(O, -1, 1)
-    chrome = np.where((o < -0.2)[..., None], mixc(np.array([170, 172, 176.]), np.array([250, 250, 252.]), np.clip((o + 1) / 0.8, 0, 1)),
-                      mixc(np.array([235, 236, 240.]), np.array([95, 98, 104.]), np.clip((o + 0.2) / 1.2, 0, 1)))
-    # rounded tip at the end of the curl
-    rgba[..., :3] = rgba[..., :3] * (1 - ha[..., None]) + chrome * ha[..., None]
-    rgba[..., 3] = np.maximum(rgba[..., 3], ha)
-    # chrome collar where the hook enters the bar
-    cb = (np.abs(xx - cx) <= 15) & (yy >= BAR_Y - 30) & (yy <= BAR_Y - 2) & collar
-    shade = np.clip((xx - (cx - 15)) / 30, 0, 1)
-    ccol = mixc(np.array([245, 246, 248.]), np.array([110, 112, 118.]), shade)
-    rgba[cb, :3] = ccol[cb]; rgba[cb, 3] = 1
-    return rgba
+def stem_x(keep, wt):
+    ys, xs = np.nonzero(keep[wt - 30:wt - 6])
+    return xs.mean()
 
 
-def over(dst, src):
-    a = src[..., 3:4]
-    out = dst.copy()
-    out[..., :3] = src[..., :3] * a + dst[..., :3] * dst[..., 3:4] * (1 - a)
-    out[..., 3:4] = a + dst[..., 3:4] * (1 - a)
-    out[..., :3] = np.where(out[..., 3:4] > 1e-6, out[..., :3] / np.maximum(out[..., 3:4], 1e-6), 0)
-    return out
-
-
-def to_canvas(img, keep, s, y0):
-    """Scale an HxWxC float array cropped to the garment's bbox and place it on the canvas."""
-    ys, xs = np.where(keep)
-    crop = img[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    h = round(crop.shape[0] * s)
-    chans = [np.asarray(Image.fromarray(crop[..., c].astype(np.float32), 'F').resize((GW, h), Image.LANCZOS)) for c in range(crop.shape[2])]
-    out = np.zeros((CH, CW, crop.shape[2]))
-    x0 = (CW - GW) // 2
-    out[y0:y0 + h, x0:x0 + GW] = np.stack(chans, -1)[: CH - y0]
-    return out
-
-
-def neck_masks(keep, n):
-    h, w = keep.shape
-    Y, X = np.mgrid[0:h, 0:w]
-    mx = (n['xl'] + n['xr']) / 2; hw = (n['xr'] - n['xl']) / 2
-    u = np.clip(1 - ((X - mx) / hw) ** 2, 0, 1)
-    arc = n['ye'] + (n['yc'] - n['ye']) * np.sqrt(u)
-    inside = (X > n['xl']) & (X < n['xr'])
-    interior = keep & inside & (Y < arc)
-    rib = 1.0 * (n['yc'] - n['ye']) + 60
-    outer_hw = hw + rib * 0.6
-    u2 = np.clip(1 - ((X - mx) / outer_hw) ** 2, 0, 1)
-    arc2 = n['ye'] + (n['yc'] - n['ye'] + rib) * np.sqrt(u2)
-    front_rib = keep & (np.abs(X - mx) < outer_hw) & (Y >= arc) & (Y < arc2) & (Y > n['ye'] - 10)
-    core_d = 0.45 * (n['yc'] - n['ye']) + 14
-    rib_core = keep & inside & (Y >= arc + 4) & (Y < arc + core_d)
-    zone = keep & (np.abs(X - mx) < outer_hw) & (Y < arc2)
-    return interior, front_rib, rib_core, zone
-
-
-def back_neck(rgb, keep, zone, rib_core, front_rgb, mx, span):
-    """From behind: fabric from just below the neck moved up over it, then one collar band on top."""
-    h, w = keep.shape
-    Y, X = np.mgrid[0:h, 0:w]
-    rows = np.where(zone.any(1))[0]
-    shift = rows.max() - rows.min() + 24
-    src = np.roll(rgb, -shift, axis=0)
-    # match the patch's brightness to the shoulders beside the neck
-    ring = keep & ndi.binary_dilation(zone, iterations=14) & ~ndi.binary_dilation(zone, iterations=4)
-    srcring = np.roll(ring, shift, axis=0) & keep
-    gain = rgb[ring].mean(0) / np.maximum(np.roll(rgb, -shift, axis=0)[ring].mean(0), 1)
-    patch = src * gain
-    soft = ndi.gaussian_filter(zone.astype(float), 5)[..., None]
-    out = rgb * (1 - soft) + patch * soft
-    noise = ndi.gaussian_filter(rng.normal(0, 1, keep.shape), 0.8) * 2.0
-    ribc = np.median(front_rgb[rib_core], axis=0)
-    edge = ndi.distance_transform_edt(keep)
-    band = keep & (edge < 24) & (np.abs(X - mx) < span) & (Y < rows.max())
-    fade = np.clip((span - np.abs(X - mx)) / 30, 0, 1)
-    bt = np.clip(edge / 24, 0, 1)
-    shade = 1 - 0.12 * bt
-    ribs = 1 + 0.04 * np.sin(X / 2.2)
-    bandcol = ribc * (shade * ribs)[..., None] + noise[..., None]
-    ba = ndi.gaussian_filter(band.astype(float), 1.2) * fade
-    out = out * (1 - ba[..., None]) + bandcol * ba[..., None]
-    under = ndi.gaussian_filter(((edge >= 24) & (edge < 32) & (np.abs(X - mx) < span)).astype(float), 2.5) * fade
-    out = out * (1 - 0.12 * under[..., None])
+def place(rgba, k, ax, ay, cx, cy):
+    """Scale rgba by k and put source point (ax, ay) at canvas (cx, cy). Premultiplied resampling."""
+    h, w = rgba.shape[:2]
+    nw, nh = round(w * k), round(h * k)
+    pm = rgba.copy(); pm[..., :3] *= pm[..., 3:4] / 255
+    ch = [np.asarray(Image.fromarray(pm[..., c].astype(np.float32), 'F').resize((nw, nh), Image.LANCZOS)) for c in range(4)]
+    s = np.stack(ch, -1)
+    out = np.zeros((CH, CW, 4))
+    ox, oy = round(cx - ax * k), round(cy - ay * k)
+    x0, y0 = max(0, ox), max(0, oy)
+    x1, y1 = min(CW, ox + nw), min(CH, oy + nh)
+    out[y0:y1, x0:x1] = s[y0 - oy:y1 - oy, x0 - ox:x1 - ox]
+    a = np.clip(out[..., 3:4], 0, 255)
+    out[..., :3] = np.where(a > 0.5, out[..., :3] * 255 / np.maximum(a, 1e-3), 0)
+    out[..., 3:4] = a
     return np.clip(out, 0, 255)
 
 
-for uid, slug in ITEMS:
-    a = np.asarray(Image.open(f'{UP}/{uid}-image.png').convert('RGBA'))
-    a, keep = clean(a)
-    rgb = a[..., :3].astype(float)
-    alpha = a[..., 3:4].astype(float) / 255
-    hoodie = slug == 'olive-hoodie'
-    plain, _ = plain_back(rgb, keep, 0.25 if hoodie else 0.15)
-    ys, xs = np.where(keep)
-    s = GW / (xs.max() - xs.min() + 1)
-    top = ys.min()
-    if hoodie:
-        y0 = BAR_Y - 40
-        printed = np.concatenate([rgb, alpha], -1)
-        blank = np.concatenate([plain, alpha], -1)
-        hang = hanger(CW / 2, to_canvas(keep[..., None].astype(float), keep, s, y0)[..., 0] > 0.5)
-        hang = hanger(CW / 2, np.zeros((CH, CW)), collar=False)
-        sides = {'front': over(hang, to_canvas(printed, keep, s, y0)),
-                 'back': over(hang, to_canvas(blank, keep, s, y0))}
+def over(dst, src):
+    a = src[..., 3:4] / 255; b = dst[..., 3:4] / 255
+    oa = a + b * (1 - a)
+    rgb = (src[..., :3] * a + dst[..., :3] * b * (1 - a)) / np.maximum(oa, 1e-6)
+    return np.concatenate([rgb, oa * 255], -1)
+
+
+def save(img, name):
+    Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), 'RGBA').save(f'{OUT}/{name}.webp', quality=90, method=6)
+
+
+def chrome_stem(x, y_top, y_bot, r=4.2):
+    """A straight chrome rod seen edge-on, with a rounded top: the hook from the side."""
+    yy, xx = np.mgrid[0:CH, 0:CW]
+    d = np.where(yy < y_top + r, np.hypot(xx - x, yy - (y_top + r)), np.abs(xx - x))
+    a = np.clip(r + 0.6 - d, 0, 1) * (yy <= y_bot)
+    t = np.clip((xx - x) / r, -1, 1)
+    col = np.where((t < -0.25)[..., None], np.array([150, 152, 158.]) + (np.array([245, 246, 248.]) - [150, 152, 158.]) * np.clip((t + 1) / 0.75, 0, 1)[..., None],
+                   np.array([245, 246, 248.]) + (np.array([88, 90, 96.]) - [245, 246, 248.]) * np.clip((t + 0.25) / 1.25, 0, 1)[..., None])
+    return np.concatenate([col, a[..., None] * 255], -1)
+
+
+def back_view(rgb, keep, n, front):
+    """Print removed, neck opening and front collar replaced by plain back fabric with one collar band.
+    Above the back collar only the hanger (wood arch and hook) is left."""
+    h, w = keep.shape
+    Y, X = np.mgrid[0:h, 0:w]
+    plain, _ = plain_back(rgb, keep, n.get('top_frac', 0.15))
+    xl, xr, ye, yb = n['xl'], n['xr'], n['ye'], n['yb']
+    mx, hw = (xl + xr) / 2, (xr - xl) / 2
+    u = np.clip(1 - ((X - mx) / hw) ** 2, 0, 1)
+    backline = ye + n.get('dip', 6) * u
+    depth = yb + 14 - ye
+    ell = ((X - mx) / (hw + 12)) ** 2 + ((Y - ye) / depth) ** 2 <= 1
+    keepf = ndi.binary_fill_holes(keep)
+    zone = keepf & ell & (Y >= backline - 1)
+    # fabric from below the collar moved up over the zone, brightness matched to the shoulders beside it
+    shift = int(depth + 30)
+    src = np.roll(plain, -shift, axis=0)
+    ring = keep & ndi.binary_dilation(zone, iterations=16) & ~ndi.binary_dilation(zone, iterations=5) & (Y > ye)
+    gain = plain[ring].mean(0) / np.maximum(src[ring].mean(0), 1)
+    soft = ndi.gaussian_filter(zone.astype(float), 4)[..., None]
+    out = plain * (1 - soft) + src * gain * soft
+    # collar band along the back neckline
+    side = ((np.abs(X - xl - 14) < 8) | (np.abs(X - xr + 14) < 8)) & (Y > ye + 6) & (Y < ye + 30) & keep
+    ribc = np.median(front[side][:, :3], axis=0)
+    t = n.get('band', 0.075 * (xr - xl))
+    off = Y - backline
+    fade = np.clip((hw + 8 - np.abs(X - mx)) / 18, 0, 1)
+    band = (off >= 0) & (off < t) & keepf
+    ba = ndi.gaussian_filter(band.astype(float), 1.0) * fade
+    bt = np.clip(off / t, 0, 1)
+    ribs = 1 + 0.035 * np.sin(X / 2.0)
+    noise = ndi.gaussian_filter(rng.normal(0, 1, (h, w)), 0.8) * 2.5
+    bandcol = ribc * ((1.04 - 0.12 * bt) * ribs)[..., None] + noise[..., None]
+    out = out * (1 - ba[..., None]) + bandcol * ba[..., None]
+    under = ndi.gaussian_filter(((off >= t) & (off < t + 9)).astype(float), 2.5) * fade
+    out = out * (1 - 0.14 * under[..., None])
+    alpha = front[..., 3].copy()
+    # above the back collar, between the collar corners, nothing of this photo stays: the standard
+    # hanger is drawn behind the shirt instead
+    above = (Y < backline + 1) & (np.abs(X - mx) < hw + 16)
+    alpha = np.where(above, 0, alpha)
+    alpha = np.where(zone | band, np.maximum(alpha, 255 * keepf), alpha)
+    return np.concatenate([np.clip(out, 0, 255), alpha[..., None]], -1)
+
+
+# ---- standard hook, taken from the navy tee so every piece hangs from the same one
+navy, nk = load(f"{U}/{FRONTS['navy-tee']}-image.png")
+ys, xs = np.nonzero(nk); htop = ys.min(); nwt = wood_top(nk, htop); nsx = stem_x(nk, nwt)
+hook = navy.copy(); hook[nwt + 2:, :, 3] = 0
+hook[:, :int(nsx - 60), 3] = 0; hook[:, int(nsx + 60):, 3] = 0
+Yn = np.arange(navy.shape[0])[:, None]
+woodlike = (navy[..., 0] > 110) & (navy[..., 0] > navy[..., 2] + 25)
+hanger_std = navy.copy()
+hm = ((Yn < nwt + 2) | woodlike) & (Yn < nwt + 260) & nk
+hm = ndi.binary_opening(hm, iterations=1) | ((Yn < nwt + 2) & nk)
+l3, n3 = ndi.label(hm); hm = l3 == (ndi.sum(hm, l3, range(1, n3 + 1)).argmax() + 1)
+hanger_std[..., 3] *= ndi.binary_dilation(hm, iterations=1)
+W0 = HOOK_Y + (nwt - htop) * S       # canvas y of every wood top
+
+fronts = {}
+info = {}
+for slug, uid in list(FRONTS.items()) + [('white-ringer', None)]:
+    if uid:
+        a, keep = load(f'{U}/{uid}-image.png'); k = S
     else:
-        n = NECK[slug]
-        interior, front_rib, rib_core, zone = neck_masks(keep, n)
-        mx = (n['xl'] + n['xr']) / 2
-        back = back_neck(plain, keep, zone, rib_core, rgb, mx, (n['xr'] - n['xl']) / 2 + 70)
-        y0 = int(round(BAR_Y - s * 0.62 * (n['yc'] - top)))
-        clip = ndi.binary_erosion(to_canvas(keep[..., None].astype(float), keep, s, y0)[..., 0] > 0.5, iterations=4)
-        hang = hanger(CW / 2, clip)
-        front = to_canvas(np.concatenate([rgb, alpha], -1), keep, s, y0)
-        inner = to_canvas(ndi.gaussian_filter(interior.astype(float), 1.2)[..., None], keep, s, y0)[..., 0]
-        inner_layer = front.copy(); inner_layer[..., 3] *= np.clip(inner, 0, 1)
-        outer_layer = front.copy(); outer_layer[..., 3] *= np.clip(1 - inner, 0, 1)
-        f = over(over(inner_layer, hang), outer_layer)
-        b = over(hanger(CW / 2, clip, collar=False), to_canvas(np.concatenate([back, alpha], -1), keep, s, y0))
-        sides = {'front': f, 'back': b}
-    for side, img in sides.items():
-        out = np.dstack([np.clip(img[..., :3], 0, 255), np.clip(img[..., 3] * 255, 0, 255)]).astype(np.uint8)
-        Image.fromarray(out, 'RGBA').save(f'{OUT}/{slug}-{side}.webp', quality=90, method=6)
-    print(slug, 'y0', y0, 'scale', round(s, 3))
+        a, keep = load(RING)
+        a[..., 3] = ndi.grey_erosion(a[..., 3], size=(2, 2)); keep = a[..., 3] > 128
+    ys, xs = np.nonzero(keep); top = ys.min(); hem = ys.max()
+    if uid:
+        wt = wood_top(keep, top)
+    else:
+        w = keep.sum(1); wt = top  # hook was cut off above the wood
+        while w[wt] < 40: wt += 1
+    sx = stem_x(keep, wt) if uid else None
+    if not uid:
+        r = np.nonzero(keep[wt:wt + 6].any(0))[0]; sx = (r.min() + r.max()) / 2
+        # match the navy tee's body width at 70% of the way from wood to hem
+        def bodyw(kp, t, b):
+            row = kp[int(t + 0.7 * (b - t))]; c = np.nonzero(row)[0]; return c.max() - c.min()
+        k = S * bodyw(nk, nwt, np.nonzero(nk)[0].max()) / bodyw(keep, wt, hem)
+    # strip the source's own hook, keep everything from the wood down
+    body = a.copy(); body[:wt, :, 3] = 0
+    f = place(body, k, sx, wt, CW / 2, W0)
+    hk = place(hook, S, nsx, nwt, CW / 2, W0 + 1)
+    f = over(hk, f)
+    fronts[slug] = f
+    info[slug] = dict(k=k, sx=sx, wt=wt, hem=hem, a=a, keep=keep)
+    if not os.environ.get('SIDES_ONLY'): save(f, f'{slug}-front')
+    print(slug, 'k', round(k, 3), 'wood->hem canvas', round((hem - wt) * k))
+
+# ---- backs
+for slug, d in ({} if os.environ.get('SIDES_ONLY') else info).items():
+    a, keep = d['a'], d['keep']
+    if slug == 'olive-hoodie':
+        plain, _ = hoodie_plain(a[..., :3], keep)
+        b = np.concatenate([plain, a[..., 3:4]], -1)
+    else:
+        b = back_view(a[..., :3], keep, NECK[slug], a)
+    b[:d['wt'], :, 3] = 0
+    bb = place(b, d['k'], d['sx'], d['wt'], CW / 2, W0)
+    if slug == 'olive-hoodie':
+        hk = place(hook, S, nsx, nwt, CW / 2, W0 + 1)
+        save(over(hk, bb), f'{slug}-back')
+    else:
+        if slug == 'white-ringer':
+            own = a.copy(); Ya = np.arange(a.shape[0])[:, None]
+            om = (a[..., 0] > 110) & (a[..., 0] > a[..., 2] + 25) & (Ya < NECK[slug]['yb']) & keep
+            l4, n4 = ndi.label(om); om = l4 == (ndi.sum(om, l4, range(1, n4 + 1)).argmax() + 1)
+            own[..., 3] *= om
+            hs = over(place(hook, S, nsx, nwt, CW / 2, W0 + 1), place(own, d['k'], d['sx'], d['wt'], CW / 2, W0))
+        else:
+            hs = place(hanger_std, S, nsx, nwt, CW / 2, W0)
+        save(over(hs, bb), f'{slug}-back')
+
+# ---- side views, cut from the full rail photo
+lab = np.load(os.path.join(WORK, 'lab.npy'))
+rail = np.asarray(Image.open(f'{U}/c5ae4962-image.png').convert('RGBA')).astype(float)
+Yr = np.arange(rail.shape[0])[:, None] + np.zeros(rail.shape[1])
+for i, slug in enumerate(SIDE_ORDER):
+    m = ndi.binary_closing(lab == i + 1, iterations=2) & (rail[..., 3] > 100)
+    m[:76] = False
+    # thin slivers of the neighbouring shirts along the edges: drop edge pixels that match a neighbour's colour
+    chroma = rail[..., :3] / (rail[..., :3].sum(-1, keepdims=True) + 30)
+    own = np.median(chroma[ndi.binary_erosion(lab == i + 1, iterations=6)], axis=0)
+    di = np.abs(chroma - own).sum(-1)
+    edge = m & ~ndi.binary_erosion(m, iterations=9)
+    for j in (i, i + 2):
+        if 1 <= j <= 9:
+            nb = np.median(chroma[ndi.binary_erosion(lab == j, iterations=6)], axis=0)
+            if np.abs(nb - own).sum() < 0.06: continue  # same colour family: chroma can't tell them apart
+            dj = np.abs(chroma - nb).sum(-1)
+            m &= ~(edge & (dj < di - 0.03) & (Yr > 215))
+    body = ndi.binary_opening(m, structure=np.ones((11, 11))) | (m & (Yr < 215))
+    lb, nb_ = ndi.label(body); body = lb == (ndi.sum(body, lb, range(1, nb_ + 1)).argmax() + 1)
+    m = ndi.binary_fill_holes(m & ndi.binary_dilation(body, iterations=2))
+    l2, n = ndi.label(m); sz = ndi.sum(m, l2, range(1, n + 1)); m = l2 == (sz.argmax() + 1)
+    ys, xs = np.nonzero(m); hem = ys.max()
+    w = m.sum(1); wt = 80
+    while w[wt] < 16: wt += 1
+    r = np.nonzero(m[wt:wt + 4].any(0))[0]; sx = (r.min() + r.max()) / 2
+    sd = rail.copy(); sd[..., 3] = np.where(m, rail[..., 3], 0); sd[:wt, :, 3] = 0
+    fi = info[slug]
+    k = fi['k'] * (fi['hem'] - fi['wt']) / (hem - wt)
+    side = place(sd, k, sx, wt, CW / 2, W0)
+    side = over(chrome_stem(CW / 2, HOOK_Y, W0 + 4), side)
+    save(side, f'{slug}-side')
+    print(slug, 'side k', round(k, 3), 'width', round((xs.max() - xs.min()) * k), 'frac', round((xs.max() - xs.min()) * k / CW, 3))

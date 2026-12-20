@@ -61,3 +61,33 @@ def plain_back(rgb, keep, top_frac=0.15):
     return np.clip(out, 0, 255), mask
 
 
+def hoodie_plain(rgb, keep):
+    """Hoodie back print (thin charcoal lines in a box below the hood): fill only the ink, keep the hood."""
+    h, w = keep.shape
+    lum = rgb.mean(-1)
+    Y, X = np.mgrid[0:h, 0:w]
+    zone = keep & (Y > 530) & (X > 290) & (X < 800)
+    zone &= Y < 840
+    med = np.median(lum[zone])
+    okb = keep & (lum > med - 18)
+    bg = ndi.gaussian_filter(lum * okb, 30) / np.maximum(ndi.gaussian_filter(okb.astype(float), 30), 1e-4)
+    ink = zone & (lum < bg - 11)
+    lab, n = ndi.label(ink); sz = ndi.sum(ink, lab, range(1, n + 1))
+    ink = np.isin(lab, np.nonzero(sz > 15)[0] + 1)
+    rows = np.nonzero(ink.sum(1) > 4)[0]
+    ink = ndi.binary_dilation(ink, iterations=3) & zone
+    ok = keep & ~ink
+    out = rgb.copy(); filled = ink.copy()
+    hf = rgb - np.stack([ndi.gaussian_filter(rgb[..., c], 2) for c in range(3)], -1)
+    sd = hf[keep & ~ndi.binary_dilation(ink, iterations=6) & zone].std()
+    for sig in (3, 6, 12, 24, 48, 96):
+        wgt = ndi.gaussian_filter(ok.astype(float), sig)
+        fill = np.stack([ndi.gaussian_filter(rgb[..., c] * ok, sig) for c in range(3)], -1) / np.maximum(wgt, 1e-4)[..., None]
+        sel = ink & ((wgt > 0.25) | (sig == 96))
+        out[sel] = fill[sel]
+        ok = ok | sel; ink = ink & ~sel
+        rgb = out
+    n = ndi.gaussian_filter(np.random.default_rng(1).normal(0, 1, (h, w)), 0.8); n = n / n.std() * sd
+    soft = ndi.gaussian_filter(filled.astype(float), 1.5)
+    out = out + (n * soft)[..., None]
+    return np.clip(out, 0, 255), rows
