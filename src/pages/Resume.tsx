@@ -1,4 +1,4 @@
-import { Bullet, experience, expertise, skills } from '../content/experience';
+import { Bullet, experience, freelance, skills } from '../content/experience';
 import { awards, education, profile } from '../content/profile';
 import { usePageMeta } from '../lib/usePageMeta';
 import Swatch from '../components/Swatch';
@@ -32,28 +32,19 @@ export default function Resume() {
           {profile.location} · {profile.workStyle}
         </p>
 
-        <h3 className="aside-h">Expertise</h3>
-        <ul className="expertise reveal">
-          {expertise.map((e) => (
-            <li key={e}>{e}</li>
-          ))}
-        </ul>
-
-        <h3 className="aside-h">Platforms & tools</h3>
-        <dl className="skills reveal">
-          {skills.map((g) => (
-            <div key={g.group}>
-              <dt>{g.group}</dt>
-              <dd>{g.items.join(', ')}</dd>
-            </div>
-          ))}
-        </dl>
-
         <h3 className="aside-h">Experience</h3>
         <ol className="roles">
           {experience.map((r) => (
             <li key={r.id} className="role reveal">
-              <p className="role__dates">{r.dates}</p>
+              <p className="role__dates">
+                {r.dates}
+                {r.location && (
+                  <>
+                    <br />
+                    <span className="muted">{r.location}</span>
+                  </>
+                )}
+              </p>
               <div>
                 <h4 className="role__title">{r.title}</h4>
                 <p className="role__company">
@@ -82,6 +73,22 @@ export default function Resume() {
           ))}
         </ol>
 
+        <h3 className="aside-h">Freelance</h3>
+        <ul className="role__bullets reveal">
+          {freelance.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+
+        <h3 className="aside-h">Tools</h3>
+        <dl className="skills reveal">
+          {skills.map((g) => (
+            <div key={g.group}>
+              <dt>{g.group}</dt>
+              <dd>{g.items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
 
         <div className="aside-grid">
           <div className="reveal">

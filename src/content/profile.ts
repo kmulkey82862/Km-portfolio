@@ -6,7 +6,7 @@ export const profile = {
   positioning: 'AI Operations & Marketing Systems',
   // Résumé summary, verbatim.
   summary:
-    'Hands-on with generative AI since 2023, I roll it out to teams, connect the tools they already use, and condense a lot of information into briefs people can act on.',
+    'Digital marketer with experience at agencies and in-house since 2018: SEO, paid search, email, social media, content and brand. Hands-on with generative AI since 2023, building it into marketing and business systems, from Claude connected to a company’s client files and Monday.com to no-cost Google Apps Script tools. Has run Google Ads budgets up to $15K a month and campaigns for healthcare, legal, finance, higher ed, retail and conference clients.',
   email: 'contactkmulkey@gmail.com',
   location: 'New Orleans, LA',
   workStyle: 'Remote or hybrid',
