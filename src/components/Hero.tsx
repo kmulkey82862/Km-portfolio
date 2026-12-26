@@ -1,4 +1,3 @@
-import GradientShimmer from './GradientShimmer';
 import { profile } from '../content/profile';
 import FabricFolder, { FolderPeek } from './FabricFolder';
 import type { Pattern } from './Swatch';
@@ -13,7 +12,7 @@ const FOLDERS: { pattern: Pattern; label: string; href: string; tint: string; co
     label: 'Websites',
     href: '#websites',
     tint: '#f7f2ec',
-    color: '#5E2D66',
+    color: '#54203D',
     peeks: [{ src: '/media/site-web-deva-480.webp' }, { src: '/media/site-cdc-480.webp' }, { src: '/media/site-matt-chapin-480.webp' }],
   },
   {
@@ -33,7 +32,7 @@ const FOLDERS: { pattern: Pattern; label: string; href: string; tint: string; co
     label: 'Video',
     href: '#video',
     tint: '#f7f2ec',
-    color: '#DCE08F',
+    color: '#A9B23C',
     peeks: [
       { src: g('1EBwaLbO8IByk9QsyqK7JJ7MCkVhxN_9d') },
       { src: g('1u16f_YUVrpT0-Uh-RPqtogcTQxkLJK0_') },
@@ -45,7 +44,7 @@ const FOLDERS: { pattern: Pattern; label: string; href: string; tint: string; co
     label: 'Reporting',
     href: '#reporting',
     tint: '#f7f2ec',
-    color: '#F4DA6A',
+    color: '#D45A32',
     peeks: [{ src: g('fimcon-report-p01') }, { title: 'Weekly digest' }, { src: '/media/tool-dashboard-600.webp' }],
   },
   {
@@ -53,7 +52,7 @@ const FOLDERS: { pattern: Pattern; label: string; href: string; tint: string; co
     label: 'AI tools',
     href: '#ai',
     tint: '#f7f2ec',
-    color: '#F6CFDC',
+    color: '#242323',
     peeks: [{ title: 'Team AI rollout' }, { title: 'Inbox triage' }, { title: 'Logo resizer' }],
   },
   {
@@ -61,6 +60,7 @@ const FOLDERS: { pattern: Pattern; label: string; href: string; tint: string; co
     label: 'Résumé',
     href: '/resume',
     tint: '#f7f2ec',
+    color: '#F6F0E5',
     peeks: [{ title: 'Experience' }, { title: 'Skills' }, { title: 'Education' }],
   },
 ];
@@ -77,7 +77,7 @@ export default function Hero() {
           <span className="hero__place">{profile.locationLong}</span>
         </p>
         <h1 className="hero__main">
-          <GradientShimmer baseColor="var(--ink)">Digital Portfolio</GradientShimmer>
+          <span className="tint-hover">Digital Portfolio</span>
         </h1>
       </div>
       <nav className="hero__pins" aria-label="Sections">

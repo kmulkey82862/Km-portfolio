@@ -534,3 +534,25 @@ p {
 .footer__contact a {
   text-decoration: none;
 }
+
+/* Headings: plain ink that warms to mulberry under the pointer. No motion of its own. */
+.tint-hover {
+  color: var(--ink);
+  transition: color 0.45s ease;
+}
+.tint-hover:hover {
+  color: #54203d;
+}
+:root[data-theme='dark'] .tint-hover:hover {
+  color: #bfe3ed;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .tint-hover:hover {
+    color: #bfe3ed;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tint-hover {
+    transition: none;
+  }
+}
