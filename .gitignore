@@ -7,3 +7,4 @@ dist-ssr
 *.log
 # Import cache
 .media-cache.json
+__pycache__/

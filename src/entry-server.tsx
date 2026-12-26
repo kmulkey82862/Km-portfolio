@@ -5,7 +5,7 @@ import { StaticRouter } from 'react-router-dom/server';
 import { Writable } from 'node:stream';
 import App from './App';
 
-export { headTags, metaFor, notFoundMeta, pages, SITE_URL } from './site';
+export { headTags, metaFor, notFoundMeta, pages, SITE_URL, unlistedPages } from './site';
 
 const tree = (url: string) => (
   <React.StrictMode>

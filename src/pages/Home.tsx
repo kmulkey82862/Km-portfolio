@@ -7,6 +7,7 @@ import { WebDevaMark } from '../components/Bubbles';
 import Swatch from '../components/Swatch';
 import { aiEnablement, arbSites, ArchiveLink, freelanceSites, Site, ToolItem, tools } from '../content/projects';
 import DriveGallery from '../components/DriveGallery';
+import JaponicaRail from '../components/JaponicaRail';
 import EmailCarousel from '../components/EmailCarousel';
 import { usePageMeta } from '../lib/usePageMeta';
 import { getMedia } from '../lib/media';
@@ -277,7 +278,10 @@ function Design() {
   return (
     <section className="section" id="design" aria-labelledby="design-h">
       <div className="wrap">
-        <Swatch id="design-h" title="Brand & design" pattern="linen" note="Report design, brand identity, exhibition promo design, infographics, and one-off pieces." />
+        <Swatch id="design-h" title="Brand & design" pattern="linen" note="Report design, brand identity, exhibition promo design, merch, infographics, and one-off pieces." />
+        <div className="dgallery">
+          <JaponicaRail />
+        </div>
         <DriveGallery groups={['fimcon-report', 'cura', 'hnoc', 'comeaux-infographics']} />
       </div>
     </section>

@@ -23,7 +23,7 @@ The Work page has six sections, organized by type of work:
 | Websites | `arbSites` and `freelanceSites` in `projects.ts`, plus the Comeaux warranty and Vermin Mother galleries |
 | Social media & video | Comeaux social, Sewing Machine Outlet, music promos, Depostrike (`driveGallery.ts`) |
 | Email | The ARB email carousel (`emails.ts`) and Comeaux email banners |
-| Brand & design | Cura OS, HNOC, Comeaux infographics |
+| Brand & design | Japonica Works clothing rail (`src/components/JaponicaRail.tsx`), Cura OS, HNOC, Comeaux infographics |
 
 The hero has one fabric square per section, in `src/components/Hero.tsx`.
 
@@ -144,3 +144,9 @@ Don't publish client logos, client names on assets, real people's names, or clie
 - **Client materials stay out until permission is confirmed.** Prefer public finals, anonymized versions, or blurred screenshots.
 - **ARB sites link to archived copies of Katelyn's HTML, not the live sites,** because others keep editing the live versions.
 - **The in-progress AI time tracker is intentionally not presented** as a finished tool.
+
+## Tailwind and shadcn components
+
+`src/components/ui/` holds shadcn-style components (`components.json`, `@/` import alias). Tailwind v4 is loaded from `src/styles/tailwind.css` for those files only: there's no global preflight, and utilities are generated only from `src/components/ui`, so the rest of the site's CSS is unaffected. The shadcn colour tokens (`--color-foreground` and so on) map to the site's own variables, so light and dark mode follow the site.
+
+The clothing rail (`ui/product-rail-gallery.tsx`) shows the Japonica Works pieces from `public/media/japonica/`. Each piece has a front, side and back image on an 800 × 1240 transparent canvas (the rail's full 200 × 310 box) with the hanger included, so the rail runs with `hanger="none"`; with that setting the rail crosses the photos at `PHOTO_HOOK_TOP` so the hook's curl fits above it. Fronts are the supplied photos with every hook swapped for the same one. Sides are cut from the full rail photo. Backs are the fronts with the print, front collar and tag replaced by plain fabric and a back collar band, with the hanger drawn behind the shirt. To rebuild: `python3 scripts/japonica-cutouts.py <uploads> <work>`, then `python3 scripts/japonica-hangers.py <uploads> <work> public/media/japonica`. Each tee's back-neck position is in `scripts/japonica-necks.json`.

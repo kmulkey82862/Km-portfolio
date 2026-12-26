@@ -1,0 +1,10 @@
+{
+ "orchid-crop": {"xl": 400, "xr": 692, "ye": 262, "yb": 400, "fab_tol": 50},
+ "navy-tee": {"xl": 388, "xr": 684, "ye": 228, "yb": 348},
+ "olive-tee": {"xl": 383, "xr": 705, "ye": 238, "yb": 392},
+ "black-box-tee": {"xl": 405, "xr": 690, "ye": 252, "yb": 352},
+ "black-dog-park": {"xl": 398, "xr": 692, "ye": 250, "yb": 350},
+ "midnight-box-tee": {"xl": 393, "xr": 692, "ye": 250, "yb": 350},
+ "gold-dog-park": {"xl": 398, "xr": 697, "ye": 258, "yb": 390, "fab_tol": 28},
+ "white-ringer": {"xl": 180, "xr": 372, "ye": 116, "yb": 196}
+}
