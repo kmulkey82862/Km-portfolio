@@ -8,6 +8,8 @@ export type DriveGroup = {
   id: string;
   client: string;
   title: string;
+  /** Heading used when the group's videos are shown on their own. */
+  videoTitle?: string;
   note?: string;
   /** 'wide' shows whole images in landscape tiles (banners, web pages) instead of cropping to portrait. */
   shape?: 'wide';
@@ -27,6 +29,7 @@ export const driveGroups: DriveGroup[] = [
     id: 'comeaux-social',
     client: 'Comeaux Furniture',
     title: 'Social media',
+    videoTitle: 'Promo videos & stories',
     note: 'Posts, stories, and promo videos, including the Gotta Geaux campaign.',
     items: [
       vid('1EBwaLbO8IByk9QsyqK7JJ7MCkVhxN_9d', 'Gotta Geaux promo, movie marquee'),
@@ -100,6 +103,7 @@ export const driveGroups: DriveGroup[] = [
     id: 'smo',
     client: 'Sewing Machine Outlet',
     title: 'Social media',
+    videoTitle: 'Story videos',
     items: [
       vid('1IAh5JK5AF72xrwJUEsHR4LOFsgcOrW41', 'Mother’s Day gift card push'),
       vid('1FusXmCIsG0AgOZr2W4f8bez_6CCOHlg6', 'Black Friday story'),
@@ -160,6 +164,7 @@ export const driveGroups: DriveGroup[] = [
     id: 'music',
     client: 'New Orleans music',
     title: 'Music promo design',
+    videoTitle: 'Music promo video',
     note: 'Show flyers, release and social promos, tip-jar signs, and AI-assisted visuals for local musicians.',
     items: [
       img('km-trivial-matters-1', 'Trivial Matters, Suite 232 release promo'),

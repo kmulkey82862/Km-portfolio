@@ -27,6 +27,12 @@ export const labDemos: LabDemo[] = [
     provesLine: 'Rebuilt with placeholder clients and people.',
   },
   {
+    slug: 'event-dashboard',
+    title: 'Event performance dashboard',
+    blurb: 'One scorecard built from three sources: vFairs registration and check-in, a JotForm post-event survey, and session room counts.',
+    provesLine: 'Rebuilt for a placeholder client (Client 5) with sample numbers shaped like the real event.',
+  },
+  {
     slug: 'session-archive',
     title: 'Session archive',
     blurb: 'A searchable on-demand archive: browse by day, search by session or speaker, and open a recording.',

@@ -30,6 +30,7 @@ export default function FabricFolder({
   label,
   pattern,
   tint,
+  color,
   peeks,
   className = '',
 }: {
@@ -38,13 +39,16 @@ export default function FabricFolder({
   pattern: Pattern;
   /** Colour of the frosted glass, usually the fabric's lightest tone. */
   tint: string;
+  /** Solid colour behind the fluted glass. Without it the folder is clear glass. */
+  color?: string;
   /** Up to three pieces of work in the pocket, back to front. */
   peeks: FolderPeek[];
   className?: string;
 }) {
   const shown = peeks.slice(0, 3);
   return (
-    <a href={href} className={`ff swatch--${pattern} ${className}`} style={{ '--ff-tint': tint } as CSSProperties} aria-label={label}>
+    <a href={href} className={`ff swatch--${pattern}${color ? ' ff--color' : ''} ${className}`}
+      style={{ '--ff-tint': tint, ...(color ? { '--ff-color': color } : {}) } as CSSProperties} aria-label={label}>
       <span className="ff__stage" aria-hidden="true">
         <span className="ff__shadow" />
         <span className={`ff__back swatch--${pattern}`} style={{ clipPath: `path('${BACK_PATH}')` }} />

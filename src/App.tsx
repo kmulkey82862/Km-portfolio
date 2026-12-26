@@ -10,6 +10,7 @@ const SpeakerGraphic = lazy(() => import('./pages/lab/SpeakerGraphic'));
 const LogoResizer = lazy(() => import('./pages/lab/LogoResizer'));
 const ClientDigest = lazy(() => import('./pages/lab/ClientDigest'));
 const SessionArchive = lazy(() => import('./pages/lab/SessionArchive'));
+const EventDashboard = lazy(() => import('./pages/lab/EventDashboard'));
 // Standalone demo page, shared by link: no site header or footer.
 const JaponicaDemo = lazy(() => import('./pages/JaponicaDemo'));
 
@@ -47,6 +48,7 @@ export default function App() {
           <Route path="/lab/logo-resizer" element={<LogoResizer />} />
           <Route path="/lab/client-digest" element={<ClientDigest />} />
           <Route path="/lab/session-archive" element={<SessionArchive />} />
+          <Route path="/lab/event-dashboard" element={<EventDashboard />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

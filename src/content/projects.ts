@@ -32,6 +32,20 @@ export const aiEnablement: ToolItem[] = [
   },
 ];
 
+// Reporting and dashboards.
+export const reporting: ToolItem[] = [
+  {
+    id: 'event-dashboard',
+    title: 'Event performance dashboard',
+    org: 'Client 5',
+    image: 'dashboard',
+    year: '2026',
+    description:
+      'A live scorecard for a two-day conference that pulled vFairs registration and check-in, a JotForm post-event survey, and session room counts into one place. Each success criterion was scored against its target, sources were compared side by side (like no-show rates by ticket type), and the whole thing exported to CSV and PDF for funders and the steering committee.',
+    links: [{ label: 'Open the dashboard', to: '/lab/event-dashboard', kind: 'demo' }],
+  },
+];
+
 // Internal tools, in-house.
 export const tools: ToolItem[] = [
   {

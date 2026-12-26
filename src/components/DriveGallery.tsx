@@ -53,8 +53,17 @@ function Viewer({ group, start, onClose }: { group: DriveGroup; start: number; o
   );
 }
 
-export default function DriveGallery({ groups }: { groups: string[] }) {
-  const list = groups.map((id) => driveGroups.find((g) => g.id === id)).filter((g): g is DriveGroup => !!g);
+/** `kind` keeps only images or only videos, so one client's set can be split across sections. */
+export default function DriveGallery({ groups, kind }: { groups: string[]; kind?: 'image' | 'video' }) {
+  const list = groups
+    .map((id) => driveGroups.find((g) => g.id === id))
+    .filter((g): g is DriveGroup => !!g)
+    .map((g) =>
+      kind
+        ? { ...g, id: `${g.id}-${kind}`, title: (kind === 'video' && g.videoTitle) || g.title, note: undefined, items: g.items.filter((it) => it.kind === kind) }
+        : g,
+    )
+    .filter((g) => g.items.length > 0);
   const [open, setOpen] = useState<{ group: DriveGroup; index: number } | null>(null);
   return (
     <div className="dgallery">

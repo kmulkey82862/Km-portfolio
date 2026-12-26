@@ -5,7 +5,7 @@ import SourcesDiagram from '../components/SourcesDiagram';
 import MediaFrame, { hasMedia } from '../components/MediaFrame';
 import { WebDevaMark } from '../components/Bubbles';
 import Swatch from '../components/Swatch';
-import { aiEnablement, arbSites, ArchiveLink, freelanceSites, Site, ToolItem, tools } from '../content/projects';
+import { aiEnablement, arbSites, ArchiveLink, freelanceSites, reporting, Site, ToolItem, tools } from '../content/projects';
 import DriveGallery from '../components/DriveGallery';
 import JaponicaRail from '../components/JaponicaRail';
 import EmailCarousel from '../components/EmailCarousel';
@@ -121,16 +121,6 @@ function AiEnablement() {
               <span>Set up to make sense to whoever opens it every day, not just to whoever built it.</span>
             </li>
           </ul>
-        </div>
-        <div className="archive__sub archive__sub--first reveal" id="digests">
-          <h3 className="h-card">What the automations send</h3>
-          <p className="shead__note">Scheduled Claude tasks read the places work actually happens and condense them into three short briefs, each for one audience.</p>
-        </div>
-        <div className="reveal">
-          <SourcesDiagram />
-        </div>
-        <div className="reveal">
-          <DigestPreview />
         </div>
         <WorkRows items={aiEnablement} />
         <div className="archive__sub reveal" id="tools">
@@ -251,11 +241,22 @@ function Social() {
       <div className="wrap">
         <Swatch
           id="social-h"
-          title="Social media & video"
+          title="Social media"
           pattern="cabana"
-          note="Posts, stories, reels, and promo videos for retail, music, and brand clients, including AI-assisted video."
+          note="Posts, stories, and campaign graphics for retail, music, and brand clients."
         />
-        <DriveGallery groups={['comeaux-social', 'smo', 'music', 'depostrike']} />
+        <DriveGallery groups={['comeaux-social', 'smo', 'music']} kind="image" />
+      </div>
+    </section>
+  );
+}
+
+function Video() {
+  return (
+    <section className="section" id="video" aria-labelledby="video-h">
+      <div className="wrap">
+        <Swatch id="video-h" title="Video" pattern="plaid" note="Promo videos, stories, and reels, including AI-assisted video." />
+        <DriveGallery groups={['comeaux-social', 'smo', 'music', 'depostrike']} kind="video" />
       </div>
     </section>
   );
@@ -278,11 +279,72 @@ function Design() {
   return (
     <section className="section" id="design" aria-labelledby="design-h">
       <div className="wrap">
-        <Swatch id="design-h" title="Brand & design" pattern="linen" note="Report design, brand identity, exhibition promo design, merch, infographics, and one-off pieces." />
+        <Swatch id="design-h" title="Brand & design" pattern="linen" note="Brand identity, exhibition promo design, merch, infographics, and one-off pieces." />
         <div className="dgallery">
           <JaponicaRail />
         </div>
-        <DriveGallery groups={['fimcon-report', 'cura', 'hnoc', 'comeaux-infographics']} />
+        <DriveGallery groups={['cura', 'hnoc', 'comeaux-infographics']} />
+      </div>
+    </section>
+  );
+}
+
+function ReportFeature({ item }: { item: ToolItem }) {
+  const demo = item.links.find((l) => l.to);
+  return (
+    <article className="rfeature reveal">
+      {demo?.to && (
+        <Link to={demo.to} className="rfeature__shot" aria-label={`${item.title}: ${demo.label}`}>
+          <img
+            src={`/media/tool-${item.image}-1200.webp`}
+            srcSet={`/media/tool-${item.image}-600.webp 600w, /media/tool-${item.image}-1200.webp 1200w`}
+            sizes="(max-width: 860px) 100vw, 58vw"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </Link>
+      )}
+      <div className="rfeature__body">
+        <p className="muted">
+          {item.org} · {item.year}
+        </p>
+        <h3>{item.title}</h3>
+        <p>{item.description}</p>
+        <ul className="archive__links">
+          {item.links.map((l) => (
+            <ArchiveLinkItem key={l.label} link={l} />
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+}
+
+function Reporting() {
+  return (
+    <section className="section" id="reporting" aria-labelledby="reporting-h">
+      <div className="wrap">
+        <Swatch
+          id="reporting-h"
+          title="Reporting & dashboards"
+          pattern="gingham"
+          note="Dashboards that combine several data sources, outcomes reports, and digests that write themselves."
+        />
+        {reporting.map((r) => (
+          <ReportFeature key={r.id} item={r} />
+        ))}
+        <DriveGallery groups={['fimcon-report']} />
+        <div className="archive__sub reveal" id="digests">
+          <h3 className="h-card">What the automations send</h3>
+          <p className="shead__note">Scheduled Claude tasks read the places work actually happens and condense them into three short briefs, each for one audience.</p>
+        </div>
+        <div className="reveal">
+          <SourcesDiagram />
+        </div>
+        <div className="reveal">
+          <DigestPreview />
+        </div>
       </div>
     </section>
   );
@@ -293,11 +355,13 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <AiEnablement />
       <Websites />
-      <Email />
       <Social />
+      <Video />
+      <Email />
       <Design />
+      <Reporting />
+      <AiEnablement />
     </>
   );
 }

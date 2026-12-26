@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom';
 import { labDemos } from '../content/lab';
 import { usePageMeta } from '../lib/usePageMeta';
 
-export default function LabShell({ slug, children, aside }: { slug: string; children: ReactNode; aside?: ReactNode }) {
+export default function LabShell({ slug, children, aside, back = '/#tools' }: { slug: string; children: ReactNode; aside?: ReactNode; back?: string }) {
   const demo = labDemos.find((d) => d.slug === slug)!;
   usePageMeta();
   return (
     <article className="lab">
       <div className="wrap">
         <header className="lab__head">
-          <Link to="/#tools" className="lab__back">
+          <Link to={back} className="lab__back">
             ← Work
           </Link>
           <h1 className="h-section">{demo.title}</h1>
