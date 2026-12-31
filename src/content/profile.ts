@@ -3,10 +3,10 @@
 export const profile = {
   firstName: 'Katelyn',
   lastName: 'Mulkey',
-  positioning: 'AI Operations & Marketing Systems',
+  positioning: 'Digital Marketing & AI Enablement',
   // Résumé summary, verbatim.
   summary:
-    'Digital marketer with experience at agencies and in-house since 2018: SEO, paid search, email, social media, content and brand. Hands-on with generative AI since 2023, building it into marketing and business systems, from Claude connected to a company’s client files and Monday.com to no-cost Google Apps Script tools. Has run Google Ads budgets up to $15K a month and campaigns for healthcare, legal, finance, higher ed, retail and conference clients.',
+    'I’m a digital marketer with seven years of experience in SEO, paid media, content and email. At a New Orleans retailer, I grew Google Ads conversions 65% while cutting spend 37%. I also build cost-efficient AI workflows and custom tools that simplify daily operations.',
   email: 'contactkmulkey@gmail.com',
   location: 'New Orleans, LA',
   workStyle: 'Remote or hybrid',
@@ -25,11 +25,11 @@ export const education = {
   degree: 'BS, Marketing',
   school: 'University of New Orleans',
   year: '2018',
-  honors: ['Outstanding Marketing Senior; Alpha Mu Alpha; Alpha Lambda Delta'],
-  certifications: ['Information Mapping certification · structured technical writing, FS Pro'],
+  honors: ['Outstanding Marketing Senior'],
+  certifications: [] as string[],
 };
 
 export const awards = [
   { org: 'US Social Media Awards', year: '2020', title: 'Best Strategic Use of Social Media' },
-  { org: 'PRAL Flambeaux Awards', year: '2019', title: 'Outstanding Advertising Campaign · “Vote Parks & Rec”' },
+  { org: 'PRAL Flambeaux Awards', year: '2019', title: 'Outstanding Advertising Campaign' },
 ];

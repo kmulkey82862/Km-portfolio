@@ -73,14 +73,18 @@ export default function Resume() {
           ))}
         </ol>
 
-        <h3 className="aside-h">Freelance</h3>
-        <ul className="role__bullets reveal">
-          {freelance.map((f) => (
-            <li key={f}>{f}</li>
-          ))}
-        </ul>
+        {freelance.length > 0 && (
+          <>
+            <h3 className="aside-h">Freelance</h3>
+            <ul className="role__bullets reveal">
+              {freelance.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          </>
+        )}
 
-        <h3 className="aside-h">Tools</h3>
+        <h3 className="aside-h">Skills</h3>
         <dl className="skills reveal">
           {skills.map((g) => (
             <div key={g.group}>
